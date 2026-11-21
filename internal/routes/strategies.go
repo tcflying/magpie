@@ -19,6 +19,14 @@ const (
 	UsedShare = provider.SpentShare
 )
 
+// lapsingMin is the points of the used share that lapsing soon unspent
+// (Seat.Lapsing) must reach to send an account ahead in Least used first:
+// a few credits of a large pool are not worth unbalancing it for.
+const lapsingMin = 0.1
+
+// urgent says a seat with room has credits to spend before they lapse.
+func urgent(s Seat) bool { return tier(s.Used) == 0 && s.Lapsing >= lapsingMin }
+
 // tier is 0 for a share with room, 1 for low, 2 for all but used up.
 func tier(share float64) int {
 	switch {
@@ -314,6 +322,11 @@ var Rotate = Strategy{Order: func(pool string, seats []Seat) []int {
 // whose share was told and has room, and before those running low or
 // spent, as Smart and Pace keep the unknown. One not known that tells
 // what it has left as it answers goes first, once, as in Smart and Pace.
+// The share used is taken less what lapses soon unspent (Seat.Lapsing):
+// WorkBuddy's account with half of a year-long pack used but check-in
+// credits ending tomorrow ranks by what it can really lose, not by the
+// pool's share (kudi3699 on X): one with room whose credits lapse soon goes
+// ahead of the rest, the soonest first.
 var LeastUsed = Strategy{ByUse: true, Order: func(_ string, seats []Seat) []int {
 	left := byLeft(seats, fewerTokens)
 	// shared: the seat's share of its allowance was told — a use past 0
@@ -357,6 +370,14 @@ var LeastUsed = Strategy{ByUse: true, Order: func(_ string, seats []Seat) []int 
 		}
 		if ta, tb := tier(sa.Used), tier(sb.Used); ta == 2 && tb == 2 && sa.Credits != sb.Credits {
 			return sa.Credits
+		}
+		// credits about to lapse unspent cost nothing to spend: an account
+		// with some (Seat.Lapsing) goes before those without, the soonest
+		// lapse first; the share used decides among those alike
+		if ua, ub := urgent(sa), urgent(sb); ua != ub {
+			return ua
+		} else if ua && !sa.Lapse.Truncate(time.Hour).Equal(sb.Lapse.Truncate(time.Hour)) {
+			return sa.Lapse.Before(sb.Lapse)
 		}
 		if sa.Used != sb.Used {
 			return sa.Used < sb.Used
@@ -597,6 +618,43 @@ var Cheapest = Strategy{ByPrice: true, Order: func(_ string, seats []Seat) []int
 	return idx
 }}
 
+// SmallFirst sends a request to the member whose model has the smallest
+// context window, so the big ones are kept for the requests only they
+// hold: the gateway leaves out, before asking, every member whose window
+// the request is longer than (roomy), so the first left is the smallest
+// that holds it. In Smart's order otherwise: a seat all but used up
+// still goes after those with room, one set to be used first still
+// first, and members of one window in Smart's order among themselves; a
+// window not known goes after every known one.
+var SmallFirst = Strategy{ByWindow: true, Order: func(pool string, seats []Seat) []int {
+	idx := Smart.Order(pool, seats)
+	rank := func(s Seat) (int, int) {
+		g := 1
+		switch {
+		case seatTier(s) == 2:
+			g = 2
+		case s.Lead:
+			g = 0
+		}
+		return g, s.Window
+	}
+	sort.SliceStable(idx, func(a, b int) bool {
+		ga, wa := rank(seats[idx[a]])
+		gb, wb := rank(seats[idx[b]])
+		if ga != gb {
+			return ga < gb
+		}
+		if wa == wb {
+			return false
+		}
+		if wa == 0 || wb == 0 { // not known: after those known
+			return wb == 0
+		}
+		return wa < wb
+	})
+	return idx
+}}
+
 // sameCost: two prices within a millionth of each other, or of a cent a
 // million tokens, are the same price.
 func sameCost(a, b float64) bool {
@@ -620,4 +678,5 @@ var Builtin = map[string]Strategy{
 	provider.Cheapest:     Cheapest,
 	provider.Drain:        Drain,
 	provider.FreeExpiring: FreeExpiring,
+	provider.SmallFirst:   SmallFirst,
 }

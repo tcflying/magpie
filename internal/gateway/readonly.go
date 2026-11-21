@@ -31,6 +31,7 @@ var readOnlyRoutes = map[string]bool{
 	"GET /v1/{$}":                     true,
 	"GET /v1/magpie/quotas":           true,
 	"GET /v1/magpie/quotas/history":   true,
+	"GET " + AccountsPath:             true,
 	"GET " + StatuslinePath:           true,
 	"POST " + StatuslinePath:          true,
 	"GET " + provider.RemoteCardsPath: true,
@@ -42,7 +43,16 @@ var readOnlyRoutes = map[string]bool{
 	"GET " + routeEventsPath:          true,
 	"GET " + OwnMCPPath:               true,
 	"GET " + KeyPagePath:              true,
-	"GET " + keyPageData:              true,
+	// the chat page's own files, answered without a key (chatpage.go)
+	"GET " + ChatPagePath:                true,
+	"GET " + ChatPagePath + "/{path...}": true,
+	"GET " + keyPageData:                 true,
+	// the join carries a password, not a key (join.go)
+	"GET " + JoinPagePath: true,
+	"GET " + joinData:     true,
+	"POST " + joinData:    true,
+	// magpie's CA, answered without a key (https.go caFileOpen)
+	"GET " + CAPath: true,
 	// a proof carries no key, and answers none (remote_prove.go)
 	"POST " + provider.RemoteProvePath: true,
 }
@@ -98,7 +108,7 @@ func readOnlyGuard(mux *routeMux, next http.Handler) http.Handler {
 			if _, pattern := mux.Handler(r); !readOnlyRoutes[pattern] {
 				log.Printf("refused %s %s: gateway key %q is read-only", r.Method, r.URL.Path, who.KeyName)
 				writeJSON(w, http.StatusForbidden, map[string]any{"error": map[string]any{
-					"message": "this gateway key is read-only: it may read magpie's quotas and usage (GET /v1/magpie/quotas, /v1/magpie/quotas/history, /v1/magpie/usage, /v1/magpie/usage/requests, /v1/magpie/limit, /v1/magpie/route-events) and use no model, MCP server or write. Use a key with full access for that (Gateway → Gateway keys, or magpie gateway-key access <id> full)",
+					"message": "this gateway key is read-only: it may read magpie's quotas and usage (GET /v1/magpie/quotas, /v1/magpie/quotas/history, /v1/magpie/accounts, /v1/magpie/usage, /v1/magpie/usage/requests, /v1/magpie/limit, /v1/magpie/route-events) and use no model, MCP server or write. Use a key with full access for that (Gateway → Gateway keys, or magpie gateway-key access <id> full)",
 					"type":    "permission_error", "code": ReadOnlyCode}})
 				return
 			}
