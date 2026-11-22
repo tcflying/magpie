@@ -1,0 +1,55 @@
+{
+  "name": "magpie-dot",
+  "version": "0.1.0",
+  "description": "Independent Magpie plugin: run ChatGPT Dot (cloud) tasks from the current model session",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "bin": {
+    "magpie-dot": "./bin/magpie-dot.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "bin",
+    "lib",
+    "page",
+    "providers",
+    "README.md",
+    "dot-worker.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/magpie-dot.mjs broker",
+    "broker": "node bin/magpie-dot.mjs broker",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "magpie": {
+    "name": {
+      "en": "Dot tasks",
+      "zh": "Dot 任务"
+    },
+    "summary": {
+      "en": "Submit the current session's work to a dedicated ChatGPT Dot subtask and collect the result.",
+      "zh": "把当前会话的任务交给独立的 ChatGPT Dot 子任务执行并取回结果。"
+    },
+    "page": {
+      "title": "Dot tasks",
+      "titles": {
+        "en": "Dot tasks",
+        "zh": "Dot 任务"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 39311,
+        "option": "port"
+      }
+    }
+  }
+}

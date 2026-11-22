@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dot 任务</title>
+  <style>
+    :root { color-scheme: light dark; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      font: 13px/1.6 "Aptos", "Segoe UI Variable", "Noto Sans SC", "PingFang SC", sans-serif;
+      color: var(--magpie-fg, CanvasText);
+      background: var(--magpie-bg, Canvas);
+    }
+    .waiting { display: grid; gap: 6px; max-width: 460px; padding: 0 20px; text-align: center; }
+    .waiting b { font-size: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="waiting">
+    <b id="title">Dot 任务</b>
+    <div id="said">正在连接本地 Dot 服务…</div>
+  </div>
+  <script src="_magpie/bridge.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>

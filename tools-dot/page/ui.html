@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dot 任务</title>
+  <style>
+    :root { color-scheme: light dark; --fg: CanvasText; --bg: Canvas; --muted: GrayText; --line: color-mix(in srgb, CanvasText 18%, transparent); }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; font: 13px/1.55 "Aptos", "Segoe UI Variable", "Noto Sans SC", "PingFang SC", sans-serif; color: var(--fg); background: var(--bg); }
+    h1 { font-size: 15px; margin: 0 0 10px; }
+    section { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+    h2 { font-size: 12px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 3px 6px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .warn { color: #c66; }
+    .ok { color: #3a7; }
+    button { font: inherit; padding: 2px 8px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+    .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; }
+    .kv span:nth-child(odd) { color: var(--muted); }
+    .scroll { overflow-x: auto; }
+    .ts { white-space: nowrap; }
+    .none { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Dot 任务</h1>
+  <section>
+    <h2>Broker</h2>
+    <div class="kv" id="lease"></div>
+    <div class="kv" id="caps" style="margin-top:6px"></div>
+  </section>
+  <section>
+    <h2>Bindings</h2>
+    <table><thead><tr><th>scope</th><th>state</th><th>resource</th><th>remote</th><th>evidence</th></tr></thead><tbody id="bindings"></tbody></table>
+  </section>
+  <section>
+    <h2>Jobs</h2>
+    <div class="scroll"><table><thead><tr>
+      <th>job</th><th>state</th><th>exec</th>
+      <th>队列接收</th><th>事件收件</th><th>worker 领取</th><th>结果提交</th>
+      <th>等待</th><th>执行</th><th>需要人工</th><th>原因</th><th>action</th>
+    </tr></thead><tbody id="jobs"></tbody></table></div>
+  </section>
+  <section>
+    <h2>Workers</h2>
+    <table><thead><tr><th>worker</th><th>kind</th><th>state</th><th>在线</th><th>last heartbeat</th></tr></thead><tbody id="workers"></tbody></table>
+  </section>
+  <section>
+    <h2>已撤销账号</h2>
+    <table><thead><tr><th>account</th><th>原因</th><th>撤销于</th></tr></thead><tbody id="revoked"></tbody></table>
+  </section>
+  <script>
+    const esc = (v) => String(v ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const kv = (target, pairs) => {
+      document.getElementById(target).innerHTML = pairs
+        .map(([k, v]) => `<span>${esc(k)}</span><span>${v}</span>`)
+        .join("");
+    };
+    // §29 the four progress points: a point that did not happen stays empty.
+    const clock = (v) => (v ? new Date(v).toLocaleTimeString() : '<span class="none">-</span>');
+    const dur = (ms) => (ms == null ? '<span class="none">-</span>' : (ms < 1000 ? ms + " ms" : (ms / 1000).toFixed(1) + " s"));
+    async function refresh() {
+      let state;
+      try {
+        const res = await fetch("api/state", { headers: { accept: "application/json" } });
+        state = await res.json();
+      } catch (err) {
+        document.getElementById("lease").innerHTML = '<span class="warn">broker unreachable</span>';
+        return;
+      }
+      const lease = state.lease || {};
+      kv("lease", [
+        ["plugin lease", lease.valid ? '<span class="ok">valid</span>' : '<span class="warn">expired (broker suspended)</span>'],
+        ["owner", esc(lease.owner_id)],
+        ["expires in", Math.max(0, Math.round(((lease.expires_at || 0) - Date.now()) / 1000)) + "s"],
+        ["queue depth", esc(state.queue_depth)],
+        ["dispatch mode", esc(state.dispatch_mode)],
+      ]);
+      const caps = state.capabilities || {};
+      kv("caps", [
+        ["adapter", esc(caps.adapter)],
+        ["identity", String(!!caps.identity)],
+        ["conversation separation", String(!!caps.conversation_separation)],
+        ["accept", String(!!caps.accept)],
+        ["query", String(!!caps.query)],
+        ["complete", String(!!caps.complete)],
+        ["cancel", esc(caps.cancel)],
+        ["evidence", esc(caps.evidence_version)],
+      ]);
+      document.getElementById("bindings").innerHTML = (state.bindings || [])
+        .map((b) => `<tr><td><code>${esc(b.scope)}</code></td><td>${esc(b.state)}</td><td>${esc(b.resource_state)}</td><td><code>${esc(b.remote_id || "-")}</code></td><td>${esc(b.evidence_version || "-")}</td></tr>`)
+        .join("") || '<tr><td colspan="5">no binding yet</td></tr>';
+      document.getElementById("jobs").innerHTML = (state.jobs || [])
+        .map((j) => {
+          const action = j.needs_user_action
+            ? `<button data-job="${esc(j.id)}" data-scope="${esc(j.scope)}">approve</button>`
+            : "";
+          const pp = j.progress_points || {};
+          const reason = [
+            j.error_code ? `<code>${esc(j.error_code)}</code>` : "",
+            j.next_action ? `<span class="none">${esc(j.next_action)}</span>` : "",
+          ].filter(Boolean).join(" ");
+          return `<tr>
+            <td><code>${esc((j.id || "").slice(0, 12))}</code></td>
+            <td>${esc(j.state)}</td>
+            <td>${esc(j.execution_state || "-")}</td>
+            <td class="ts">${clock(pp.queued_at)}</td>
+            <td class="ts">${clock(pp.event_received_at)}</td>
+            <td class="ts">${clock(pp.claimed_at)}</td>
+            <td class="ts">${clock(pp.result_submitted_at)}</td>
+            <td class="ts">${dur(j.wait_ms)}</td>
+            <td class="ts">${dur(j.execution_ms)}</td>
+            <td>${j.needs_user_action ? '<span class="warn">是</span>' : "否"}</td>
+            <td>${reason || '<span class="none">-</span>'}</td>
+            <td>${action}</td>
+          </tr>`;
+        })
+        .join("") || '<tr><td colspan="12">no job yet</td></tr>';
+      document.getElementById("workers").innerHTML = (state.workers || [])
+        .map((w) => `<tr><td><code>${esc(w.id)}</code></td><td>${esc(w.kind)}</td><td>${esc(w.state)}</td><td>${w.state === "online" ? '<span class="ok">是</span>' : '<span class="none">否</span>'}</td><td class="ts">${clock(w.last_heartbeat)}</td></tr>`)
+        .join("") || '<tr><td colspan="5">no worker registered</td></tr>';
+      document.getElementById("revoked").innerHTML = (state.revoked_accounts || [])
+        .map((r) => `<tr><td><code>${esc(r.account)}</code></td><td>${esc(r.reason || "-")}</td><td class="ts">${clock(r.revoked_at)}</td></tr>`)
+        .join("") || '<tr><td colspan="3">没有账号被撤销</td></tr>';
+    }
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest("button[data-job]");
+      if (!button) return;
+      button.disabled = true;
+      try {
+        await fetch("api/approve", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            scope: button.dataset.scope.split("|"),
+            job_id: button.dataset.job,
+            action_digest: "approve:" + button.dataset.job,
+          }),
+        });
+      } catch {}
+      await refresh();
+    });
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>
