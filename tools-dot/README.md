@@ -245,52 +245,28 @@ uncertain → { running | completed | failed }      # 只由对账推进，不�
 
 ## 10. 验收
 
-### 10.1 离线测试（真实数字）
+### 10.1 候选验证记录
 
-命令（在本插件目录 `tools-dot/` 下执行）：
+11 月 23 日公开归档对应本地源码候选 `5abe98d`。该候选的桌面传输仍需由官方宿主校验调用权限，源码发布与真机写入验收均待完成。[逐案验收记录](../1121.md#candidate-1123) · [脱敏数据](../1122-delivery-evidence.json)
 
-```
-node --test test/*.test.mjs
-```
+| 受测版本 | 总数 | 通过 | 失败 | 跳过 |
+| --- | ---: | ---: | ---: | ---: |
+| 11 月 21 日历史版本 | 150 | 147 | 0 | 3 |
+| 11 月 22 日第一轮修复 | 191 | 188 | 0 | 3 |
+| 11 月 22 日收尾版本 | 227 | 224 | 0 | 3 |
+| 11 月 23 日本地候选 | 228 | 226 | 0 | 2 |
 
-结果为 **tests 150 / pass 147 / fail 0 / skipped 3**，退出码 0（2026-11-21）。原生回归覆盖临时 ID 解析、同线程重复输入的逐任务读回、旧任务对账和空白答复。
+候选在仓库根目录运行 `MAGPIE_DOT_NATIVE_TEST=0 npm --prefix tools-dot test`，用时 36.985 秒。取消的离线契约覆盖读回超时和迟到答复。两项真机写入用例因专属宿主的 `codex_app` 停用、工具数为 0 而未启动。
 
-| 测试文件 | 用例 | 通过 | 跳过 | 覆盖 |
-|---|---|---|---|---|
-| test/service.test.mjs | 27 | 27 | 0 | 先落库再发送；同键同内容→同 job、同键异内容→冲突、缺键拒绝；同一 parent revision 只有一个 turn 前进、每 session 一个未完成 turn；队列满带 retry scope 不裁剪；长消息逐字节保留、超预算带字节数拒绝、附件拒绝不替换；别的 principal 的 job 不可见；派发/轮询/结果后绑定回到 idle；长结果分页；上游拒绝→失败；发送后崩溃→uncertain 且不重发；无停止证据的取消只记意图；结果已提交后取消不改历史；无 conversation_separation 证据时只允许一个 session 绑定；历史变更→新 epoch 新 Dot 子任务；落库失败不留半条记录；恢复旧备份→隔离未完成任务；两个 host 抢同一个 job 只有一个赢；worker 租约：进度≠完成、旧代际被拒；等待任务用同一 operation id 只恢复一次；等待审批需要真实审批；幂等记录在结果 purge 后仍在；broker 重启不重发未完成任务且保留旧结果 |
-| test/spec.test.mjs | 12 | 12 | 0 | §13 已提交结果不自动释放共享 worker 资源；§15 坏库停接单而不是被覆盖；§16 发送前取消的任务确实取消；§17 MCP 认领只是协议接受；§18 过期租约→uncertain 且不重排、队列在 session 间轮转公平；§21 一次尝试只用一种 adapter 模式并持久化；§24 控制面能停/开接单、G1 scoped credential 只到自己会话；§25 队列满是 429 + retry scope + Retry-After；§27 第二个 broker 拒绝接管同一数据目录；§29 状态页展示 worker、任务和需要人工处理的状态 |
-| test/cdp.test.mjs | 33 | 33 | 0 | CDP 能力默认报 false 并给理由；没证据不宣称能力；未选 account/page/session/task view 拒绝动作；不搜索 task view，只发到选定目标；页面/账号/远端会话/绑定版本/task view/编辑器状态不匹配一律拒绝发送；用户草稿 → `user_draft_present` 且不清空不覆盖；手动新消息/切换账号/导航/UI 不匹配 → 冻结绑定；只关自己创建的进程，不关借来的进程、身份变了的进程；资源锁先于导航/聚焦/输入；两个名义账号共享一页共享一把锁；锁的键是真实页面资源；没有跨进程锁注册表就拒绝发送；终态必须来自验证过的样本集；文本不变不构成终态；非答案消息不作为终态；两条答案不取最新；无验证终态时自报 experimental 并拒绝完成；每轮样本集必须都出现同一 message id 与文本；取消不谎称已停；不需要浏览器也不需要网络；依赖全部注入（时钟可控） |
-| test/context.test.mjs | 10 | 10 | 0 | §19 替换历史的检查点保留原层；摘要层记录覆盖度/生成器/版本/引用；§20 检查点摘要随 revision 或 epoch 变化；同一已验证远端会话增量续用；远端会话或绑定版本变化需要新上下文；§19 超预算拒绝不截断；发送快照层带证明且不再变化；§20 缺原始引用的检查点被拒；同一检查点幂等、新 revision 是新层；检查点不跨 session 混用 |
-| test/reuse.test.mjs | 10 | 10 | 0 | 上游公开面仍存在；`mintToken`/`equalSecret` 与上游一致；队列 list/claim/complete/release 跑在持久存储上；租约过期不重排；取消只记意图不谎称远端已停；SessionMap 只是缓存（get/set/delete/size + TTL + 上限）；会话 id 过长拒绝而不是悄悄裁剪；DotsTunnel 离线构造并用自己的 state 目录；失败文案保留上游名字但去掉"重发"暗示；重启后任务从账本恢复而不是重发 |
-| test/migrate.test.mjs | 11 | 11 | 0 | §28 迁移按规格顺序执行；旧入口停不下来就不安全继续；停请求失败同样阻断；回滚说明包含停接单、导出、不重放、WAL 快照；绑定不按标题/时间/最新任务推断；单会话验收要所有检查都过；旧未完任务清单只列没做完的；恢复隔离作废旧 epoch 并阻断恢复出来的队列；恢复的任务逐个对账后才允许再跑；恢复旧备份进隔离（新 incarnation、新 epoch、凭据失效）；恢复记录与旧配置记录是两件独立事实 |
-| test/broker.test.mjs | 7 | 7 | 0 | broker 要 bearer token 且拒绝跨站写入；同幂等键不产生第二个 job；调度/轮询/提交结果；租约过期挂起新工作但结果可读；MCP 面说 JSON-RPC 并回版本化文本结果；页面只允许本地访问；只有 owner 能撤销账号：撤销后该账号提交被拒 403 `account_revoked`，scoped credential 调 owner-only op 得 403 `credential_scope_mismatch`，撤销撤销后恢复 |
-| test/plugin.test.mjs | 4 | 4 | 0 | 插件恰好暴露五个 dot 业务工具；不注册聊天 provider 与模型；插件里任何地方都没有 chat completion 路由；工具通过 broker 的认证控制端口通信 |
-| test/native.test.mjs | 5 | 2 | 3 | 真实 ChatGPT 桌面端：2 条离线可验，3 条需要 `MAGPIE_DOT_NATIVE_TEST=1` 且 ChatGPT 应用在跑（见下表） |
-| test/acceptance.test.mjs | 11 | 11 | 0 | §19 原文层与发送快照层分离、长原文逐字节保留；§20 增量续用缺已确认远端上下文时 409 `needs_context` 且不建任务、显式检查点替换历史但保留原层；§25 执行状态跟随任务且重放复述、发送结果未知时只回答“查原任务”；§18 一个 Dot 账号在没有证明远端独立前只跑一个 turn；§29 状态页四个进度点与等待/执行耗时、撤销账号不能提交/领取/读取、结果先过期而原文与幂等摘要随后（只对已封存 epoch）、已封存 epoch 不再接受提交 |
-| test/native-correlation.test.mjs | 1 | 1 | 0 | 临时线程 ID 解析，同线程同输入的逐 job 读回，拒绝过早或歧义结果 |
-| test/native-recovery.test.mjs | 8 | 8 | 0 | 逐任务归属、空白答复、精确状态映射和 Work chat 续答保护 |
-| test/lifecycle-recovery.test.mjs | 11 | 11 | 0 | 迟到回执与旧代次保护、待取消任务对账、租约过期后的失败、跨进程读回不重发 |
-| **合计** | **150** | **147** | **3** | 13 个测试文件 + test/helpers.mjs |
+六份历史账本分别从只读备份复开。同键同载荷均返回原任务，查询结果逐份与重放前一致，创建及发送尝试均为 0。11 月 22 日独立桌面矩阵另有五次创建、20 次同键 HTTP 200、五次冲突 HTTP 409。仅重启后取消的组合案在已归属的云端线程中数到一条原消息，其余四案数量未知。
 
-跳过的 3 条（全部在 `test/native.test.mjs`）：
-
-| 用例 | 触发条件 |
-|---|---|
-| a real Dot task runs once and its answer is committed | `MAGPIE_DOT_NATIVE_TEST=1` + ChatGPT 应用在跑 |
-| cancelling a native Dot task never claims a stop it cannot prove | 同上 |
-| a second session gets its own Dot subtask | 同上 |
-
-复现命令：`MAGPIE_DOT_NATIVE_TEST=1 node --test test/native.test.mjs`
-
-离线用例不访问真实账号、不写真实 HOME。首轮冷启动出现过一次 `test/broker.test.mjs:93` 偶发 503（该用例的租约窗口只有 60 ms），复跑两次均为 130/127/0/3。
-
-### 10.2 发布证明（spec 1117 §36：分项记录，缺项写"未验收"）
+### 10.2 发布证明（含历史验收）
 
 spec §36：发布证明必须分别记录本地测试、实际包安装、host 真实加载、连接器握手、真实任务完成、跨会话/取消/重启验收；任何缺项写"未验收"，不以 installed、HTTP 200 或文档代替生产闭环。
 
 | 验收项 | 状态 | 证据 / 复现命令 |
 |---|---|---|
-| 本地测试 | 通过（本会话） | `node --test test/*.test.mjs` → tests 150 / pass 147 / fail 0 / skipped 3，退出码 0（2026-11-21） |
+| 本地测试 | 11 月 23 日候选通过 | 226 通过、0 失败、2 跳过，版本和命令见 §10.1 |
 | 实际包安装 | 通过（本机复跑） | `magpie plugin list` 显示本地插件已启用，已加载 `dot_health` 和 Dot tasks 页面 |
 | host 真实加载 | 通过（本会话） | 同上；插件严格模式只暴露 `dot_health`；本机 broker 拉起并续生命租约（`/health` → `lease.valid=true`） |
 | 连接器握手 | 通过（离线用例 + 真实 HTTP） | `test/broker.test.mjs` 的 MCP 握手用例；真实 broker：`/health` 200 → 无 token 401 → owner token 200 → 撤销后 403（见 §10.3） |
@@ -365,7 +341,7 @@ spec §36：发布证明必须分别记录本地测试、实际包安装、host 
 | `GET /api/state` | 含 `revoked_accounts`、绑定行、任务行（`execution_state`/`progress_points`/`wait_ms`/`execution_ms`/`needs_user_action`/`next_action`） |
 | `GET /` | 7422 字节状态页，含"队列接收 / 事件收件 / worker 领取 / 结果提交"、等待与执行耗时、"已撤销账号"区块 |
 
-本机常驻实例：`127.0.0.1:39311`（更新后重新验证）；`magpie plugin list` 显示本插件 `on`。旧插件 `magpie-dot-plugin` 的 broker 仍在 `127.0.0.1:39877` 运行——双路并存的迁移风险仍未关闭（见 §11.5）。
+11 月 19 日曾观测到新旧 broker 同时运行。迁移时应现场核对两个发送入口的状态，见 §11.5。
 
 #### 已登录桌面账号（native adapter）
 
@@ -464,7 +440,7 @@ node bin/magpie-dot.mjs token    # 打印 owner token
 
 ### 11.5 迁移
 
-1. 停旧 Dot 发送入口（旧插件独立开关或旧配置）。**注意**：旧插件 `magpie-dot-plugin`（broker 端口 3478）与 `magpie-cloud-agents` 的 `dots` 模型入口默认仍是开启的，两路并存会重复处理同一个请求。 本机实测（2026-11-19）：旧插件的 broker 仍在 `127.0.0.1:39877` 运行，与本插件的 `127.0.0.1:39311` 并存——双路风险仍未关闭。
+1. 迁移前检查旧插件和旧模型的发送入口，停用仍在处理同类请求的入口。11 月 19 日曾观测到新旧 broker 同时运行。
 2. 不把旧内存 session 指针当可信远端绑定。
 3. 新插件绑定明确的账号与远端任务，先做单会话验收。
 4. 调用方改用工具入口。工具和旧 `dots/dot` 模型是两种入口，禁止双路处理同一请求。

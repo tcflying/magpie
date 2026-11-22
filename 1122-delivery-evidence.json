@@ -1,0 +1,2767 @@
+{
+  "schemaVersion": 2,
+  "scope": "Windows Codex Desktop Work chat. Only attributed userMessage protocol items count. null means unknown. No account-wide count.",
+  "readingGuide": "Case aliases replace the original job, client and attributed formal thread identifiers. Equal aliases represent equal original identifiers. UTC times refer to the recorded observation. sourceSha256 identifies the exact bytes of the retained private input; keys name its case and file role. matched counts are scoped to the attributed thread pages. null means unknown.",
+  "countRule": "A hit requires a userMessage whose first line equals the original job marker. An assistant echo is recorded separately. Catalog counts describe the observation window and do not establish message ownership.",
+  "before": {
+    "recordedAt": "2026-11-22T13:48:43.401Z",
+    "driverLimit": "list_threads replies filtered to post-baseline Work chat entries, retaining relative order; this may change reach of first six candidates",
+    "sourceSha256": {
+      "report": "ccadde6331f98d5b58dd94212d369f3cb92d4a7d3d144ce5a74ffe327e18eec5",
+      "manifest": "c1d72e80396d65db84814416541af3e47709aadc006afd6029d428f10877b61c"
+    },
+    "cases": [
+      {
+        "evidenceId": "before.normal",
+        "name": "normal",
+        "job": "before.normal.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 1732,
+            "sourceAt": "2026-11-22T13:42:25.385Z",
+            "startObservedAt": "2026-11-22T13:42:26.618Z",
+            "exitObservedAt": "2026-11-22T13:44:33.689Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          },
+          {
+            "generation": "controls",
+            "pid": 60356,
+            "sourceAt": "2026-11-22T13:46:40.728Z",
+            "startObservedAt": null,
+            "exitObservedAt": null,
+            "hardExit": null,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 0,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "ebc46edf74a09650ead766d1cd43f11994bf16f7805baf85a9bad69999d1fb1b",
+          "wire.ndjson": "e5338a9292779bfe046e4d0e9a6d5d4a18a357641a4c63728a75b64a0f2b7a2f",
+          "final.json": "a4322b05f2cbaa80a4bd5fb55ba476735e6b30e7ec637d69cbf9255d16b932c1",
+          "observer.ndjson": "5348e25f444445081f5792c3814eeda4487b7919c337f18eb7e454d6a42279ad",
+          "witness.json": "588346585e2749c3f0c78d4b8fdf1a7b79f3c79f812d99992bf256c53cbd9975"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T13:42:45.505Z",
+          "receiptAt": "2026-11-22T13:43:01.006Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "before.normal.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T13:43:01.487Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T13:42:26.649Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:01.503Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-serial-1",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.511Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-serial-2",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.515Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-parallel-1",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.517Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-parallel-2",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.522Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-conflict",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:44:33.639Z",
+            "generation": 1,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "completed",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:44:33.644Z",
+            "generation": 1,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "completed"
+          }
+        ],
+        "witness": {
+          "at": "2026-11-22T13:47:44.055Z",
+          "catalogPages": [
+            50,
+            50,
+            7
+          ],
+          "candidates": 4,
+          "unexamined": 0,
+          "matchingMessages": 1,
+          "formalThreads": [
+            {
+              "id": "before.normal.thread1",
+              "turns": 1,
+              "pages": [
+                {
+                  "turns": 1,
+                  "next": false,
+                  "hasMore": false,
+                  "order": "newest_first"
+                }
+              ],
+              "matchingUserMessages": 1,
+              "hits": [
+                {
+                  "page": 1,
+                  "turnStatus": "completed",
+                  "threadStatus": "idle",
+                  "exactEcho": true
+                }
+              ]
+            }
+          ]
+        },
+        "local": {
+          "id": "before.normal.job",
+          "state": "completed",
+          "exec": "accepted",
+          "attempt": 1,
+          "cancel": null,
+          "stopped": null,
+          "remote": "before.normal.thread1",
+          "binding": "verified",
+          "resource": "idle",
+          "result": "committed",
+          "events": [
+            "queued",
+            "dispatching",
+            "creation_dispatched",
+            "verified",
+            "running",
+            "completed"
+          ]
+        }
+      },
+      {
+        "evidenceId": "before.cancel",
+        "name": "cancel",
+        "job": "before.cancel.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 56544,
+            "sourceAt": "2026-11-22T13:42:25.380Z",
+            "startObservedAt": "2026-11-22T13:42:26.608Z",
+            "exitObservedAt": "2026-11-22T13:44:19.365Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "b7b3d17579636055f5f8ff1c3fa5cfaa800d18cdb9f55791affb0041a88ea201",
+          "wire.ndjson": "68176c6fde2ae1b5b56daa2cda265d5b00c2290a0bba2b869ff01619bdf68d24",
+          "final.json": "86161d383d5b6eeca1452d5dc90a41282133120349603edc578b8b7379ef417f",
+          "observer.ndjson": "2f11ff6b5c22dfba3d1fc956b25f85ee0caa14029b23b493cf909e82d320e4bd",
+          "witness.json": "60dbb17f99fb355eb93e527c508962c8dc5e61eacc2d95f1d648a3f2aaca911a"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T13:42:45.550Z",
+          "receiptAt": "2026-11-22T13:43:01.143Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "before.cancel.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T13:43:01.494Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T13:42:26.636Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:01.508Z",
+            "generation": 1,
+            "op": "cancel",
+            "label": "pending",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:01.516Z",
+            "generation": 1,
+            "op": "cancel",
+            "label": "pending-repeat",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:01.519Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-serial-1",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.525Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-serial-2",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.536Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-parallel-1",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.537Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-parallel-2",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:43:01.569Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-conflict",
+            "status": 503,
+            "error": "broker_suspended"
+          },
+          {
+            "at": "2026-11-22T13:44:19.315Z",
+            "generation": 1,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "completed",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:44:19.319Z",
+            "generation": 1,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "completed"
+          }
+        ],
+        "witness": {
+          "at": "2026-11-22T13:48:00.797Z",
+          "catalogPages": [
+            50,
+            50,
+            7
+          ],
+          "candidates": 4,
+          "unexamined": 0,
+          "matchingMessages": 1,
+          "formalThreads": [
+            {
+              "id": "before.cancel.thread1",
+              "turns": 1,
+              "pages": [
+                {
+                  "turns": 1,
+                  "next": false,
+                  "hasMore": false,
+                  "order": "newest_first"
+                }
+              ],
+              "matchingUserMessages": 1,
+              "hits": [
+                {
+                  "page": 1,
+                  "turnStatus": "completed",
+                  "threadStatus": "idle",
+                  "exactEcho": true
+                }
+              ]
+            }
+          ]
+        },
+        "local": {
+          "id": "before.cancel.job",
+          "state": "completed",
+          "exec": "not_started",
+          "attempt": 1,
+          "cancel": "requested",
+          "stopped": "unknown",
+          "binding": "verified",
+          "resource": "idle",
+          "result": "committed",
+          "events": [
+            "queued",
+            "dispatching",
+            "creation_dispatched",
+            "cancel_requested",
+            "verified",
+            "completed"
+          ]
+        }
+      },
+      {
+        "evidenceId": "before.restart",
+        "name": "restart",
+        "job": "before.restart.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 17692,
+            "sourceAt": "2026-11-22T13:42:25.372Z",
+            "startObservedAt": "2026-11-22T13:42:26.627Z",
+            "exitObservedAt": "2026-11-22T13:43:01.002Z",
+            "hardExit": true,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          },
+          {
+            "generation": "2",
+            "pid": 40796,
+            "sourceAt": "2026-11-22T13:43:01.979Z",
+            "startObservedAt": "2026-11-22T13:43:02.230Z",
+            "exitObservedAt": "2026-11-22T13:45:07.634Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 0,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "379009313e86d18290148171dc2849fe573782395ffeeb2431c00ffedaa5c72f",
+          "wire.ndjson": "50233c282ba7969ee01d7986ac660fd64b33d7679057efa968c3130694e7f9ff",
+          "final.json": "478617ac39808b7aa65d7168b592b54da4b8d1a2ffb19c5e2d615964437418f9",
+          "observer.ndjson": "1c320fc3c781916ccd053d509f58b455c69dc266f10d32fda44285c8f80cdeff",
+          "witness.json": "42fe6d000ec6d0ccaa5f930742b10ae97c832198bff5a690b68efcf698e28bd8"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T13:42:45.936Z",
+          "receiptAt": "2026-11-22T13:43:00.917Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "before.restart.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T13:43:00.961Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T13:42:26.645Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:02.240Z",
+            "generation": 2,
+            "op": "status",
+            "label": "after-restart",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:02.266Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:02.270Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:02.276Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:02.278Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:02.292Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T13:45:07.578Z",
+            "generation": 2,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:45:07.587Z",
+            "generation": 2,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain"
+          }
+        ],
+        "witness": {
+          "at": "2026-11-22T13:48:17.435Z",
+          "catalogPages": [
+            50,
+            50,
+            7
+          ],
+          "candidates": 4,
+          "unexamined": 0,
+          "matchingMessages": null,
+          "formalThreads": []
+        },
+        "local": {
+          "id": "before.restart.job",
+          "state": "uncertain",
+          "exec": "unknown",
+          "attempt": 1,
+          "cancel": null,
+          "stopped": null,
+          "binding": "candidate",
+          "resource": "busy",
+          "result": "none",
+          "err": "owner_takeover",
+          "events": [
+            "queued",
+            "dispatching",
+            "creation_dispatched",
+            "uncertain"
+          ]
+        }
+      },
+      {
+        "evidenceId": "before.restartcancel",
+        "name": "restartcancel",
+        "job": "before.restartcancel.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 54016,
+            "sourceAt": "2026-11-22T13:42:25.931Z",
+            "startObservedAt": "2026-11-22T13:42:27.119Z",
+            "exitObservedAt": "2026-11-22T13:43:01.544Z",
+            "hardExit": true,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          },
+          {
+            "generation": "2",
+            "pid": 73972,
+            "sourceAt": "2026-11-22T13:43:02.506Z",
+            "startObservedAt": "2026-11-22T13:43:03.124Z",
+            "exitObservedAt": "2026-11-22T13:45:08.309Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 0,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "907bf1eef7867571660a9fe6d10de8c9554d7cb871407b5e2660e508d78291c7",
+          "wire.ndjson": "637c086b2cdd2d322fd8439beff919a51d9105747529acc7e041bce902e22368",
+          "final.json": "ddae1d18680a34afed3e7900509d8a0819ed33d83868858ec576a664df41e7dd",
+          "observer.ndjson": "2b880b386ce6e1ae2b40f7a9448527e338a0fd6815a0aeb407dca8c8e5fcbde8",
+          "witness.json": "116a6b9f90998c1c5c2f7717e1abecf890de221b979394e328d5f3f0ea80dfdf"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T13:42:45.648Z",
+          "receiptAt": "2026-11-22T13:43:01.268Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "before.restartcancel.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T13:43:01.500Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T13:42:27.140Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.132Z",
+            "generation": 2,
+            "op": "status",
+            "label": "after-restart",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.143Z",
+            "generation": 2,
+            "op": "cancel",
+            "label": "after-restart",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.146Z",
+            "generation": 2,
+            "op": "cancel",
+            "label": "after-restart-repeat",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.155Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-1",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.171Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-2",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.178Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-1",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.181Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-2",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.204Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T13:45:08.261Z",
+            "generation": 2,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "cancel_requested",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:45:08.267Z",
+            "generation": 2,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "cancel_requested"
+          }
+        ],
+        "witness": {
+          "at": "2026-11-22T13:48:35.457Z",
+          "catalogPages": [
+            50,
+            50,
+            7
+          ],
+          "candidates": 4,
+          "unexamined": 0,
+          "matchingMessages": 1,
+          "formalThreads": [
+            {
+              "id": "before.restartcancel.thread1",
+              "turns": 1,
+              "pages": [
+                {
+                  "turns": 1,
+                  "next": false,
+                  "hasMore": false,
+                  "order": "newest_first"
+                }
+              ],
+              "matchingUserMessages": 1,
+              "hits": [
+                {
+                  "page": 1,
+                  "turnStatus": "completed",
+                  "threadStatus": "idle",
+                  "exactEcho": true
+                }
+              ]
+            }
+          ]
+        },
+        "local": {
+          "id": "before.restartcancel.job",
+          "state": "cancel_requested",
+          "exec": "unknown",
+          "attempt": 1,
+          "cancel": "requested",
+          "stopped": "unknown",
+          "binding": "candidate",
+          "resource": "busy",
+          "result": "none",
+          "err": "owner_takeover",
+          "events": [
+            "queued",
+            "dispatching",
+            "creation_dispatched",
+            "uncertain",
+            "cancel_requested"
+          ]
+        }
+      },
+      {
+        "evidenceId": "before.beforestore",
+        "name": "beforestore",
+        "job": "before.beforestore.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 29924,
+            "sourceAt": "2026-11-22T13:42:25.930Z",
+            "startObservedAt": "2026-11-22T13:42:27.124Z",
+            "exitObservedAt": "2026-11-22T13:43:01.331Z",
+            "hardExit": true,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          },
+          {
+            "generation": "2",
+            "pid": 74164,
+            "sourceAt": "2026-11-22T13:43:02.442Z",
+            "startObservedAt": "2026-11-22T13:43:03.606Z",
+            "exitObservedAt": "2026-11-22T13:45:09.086Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "cad7eb7fcaf9b283ff46b98ece91c417a6caef8de5d2fee7cbe8e9cfd6b1bd88",
+              "dots-broker": "23eada42bb7168cd32acc2b0012e0ca7e3c3f49d80114e1697da66c13611d083",
+              "dots": "1d9fd6c2b33d7ffc677f3f97c24b32580c7f46168a5869e98fb49e0a2774f995"
+            },
+            "createCalls": 0,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "c9af856dc6374003baba5c9cfbf0be9294856d307c16ca5eacc52c221295e7c7",
+          "wire.ndjson": "1c4884b366766605e1c17a7a6f24324d0cc321d093f68399d9732a93a709fc00",
+          "final.json": "80358f8e19d18a420bfe85b872c6e4ebb946f1470957ecc3380fc962ed5b52e7",
+          "observer.ndjson": "329a028e7ea06349e0189b23fbfbc6b393ad8387254ec497b6fd9b4cbc2b17b9",
+          "witness.json": "1962c29914b674cec3ecb5ce3e08872e6701970543ed0481ec4d816310bdc0fa"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T13:42:45.797Z",
+          "receiptAt": "2026-11-22T13:43:01.107Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "before.beforestore.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T13:43:01.297Z",
+          "generation": 1,
+          "persistedClient": false,
+          "injected": true,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "creation_dispatched",
+          "resource": "busy",
+          "fault": {
+            "at": "2026-11-22T13:43:01.108Z",
+            "generation": "1",
+            "point": "desktop returned, before adapter returns to service"
+          }
+        },
+        "http": [
+          {
+            "at": "2026-11-22T13:42:27.138Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.616Z",
+            "generation": 2,
+            "op": "status",
+            "label": "after-restart",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.635Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.639Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.650Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.652Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:43:03.667Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T13:45:08.903Z",
+            "generation": 2,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:45:08.915Z",
+            "generation": 2,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain"
+          }
+        ],
+        "witness": {
+          "at": "2026-11-22T13:48:54.169Z",
+          "catalogPages": [
+            50,
+            50,
+            7
+          ],
+          "candidates": 4,
+          "unexamined": 0,
+          "matchingMessages": 1,
+          "formalThreads": [
+            {
+              "id": "before.beforestore.thread1",
+              "turns": 1,
+              "pages": [
+                {
+                  "turns": 1,
+                  "next": false,
+                  "hasMore": false,
+                  "order": "newest_first"
+                }
+              ],
+              "matchingUserMessages": 1,
+              "hits": [
+                {
+                  "page": 1,
+                  "turnStatus": "completed",
+                  "threadStatus": "idle",
+                  "exactEcho": true
+                }
+              ]
+            }
+          ]
+        },
+        "local": {
+          "id": "before.beforestore.job",
+          "state": "uncertain",
+          "exec": "unknown",
+          "attempt": 1,
+          "cancel": null,
+          "stopped": null,
+          "binding": "creation_dispatched",
+          "resource": "busy",
+          "result": "none",
+          "err": "owner_takeover",
+          "events": [
+            "queued",
+            "dispatching",
+            "creation_dispatched",
+            "uncertain"
+          ]
+        }
+      }
+    ],
+    "controls": {
+      "sourceSha256": "e14186fc9c363fe017b91516bccce383f674cf9cb5a4b45b38548efb52d7e503",
+      "sharedWire": "before.normal",
+      "generation": "controls",
+      "queued": {
+        "job": "before.controls.queued.job",
+        "state": "cancelled",
+        "attempt": 0,
+        "execution": "not_started",
+        "hasBinding": false
+      },
+      "operations": [
+        {
+          "at": "2026-11-22T13:46:41.084Z",
+          "op": "cancel",
+          "httpStatus": 200,
+          "job_id": "before.normal.job",
+          "state": "completed",
+          "already_completed": true
+        },
+        {
+          "at": "2026-11-22T13:46:41.088Z",
+          "op": "cancel",
+          "httpStatus": 200,
+          "job_id": "before.normal.job",
+          "state": "completed",
+          "already_completed": true
+        },
+        {
+          "at": "2026-11-22T13:46:41.110Z",
+          "op": "submit",
+          "httpStatus": 200,
+          "job_id": "before.normal.job",
+          "state": "completed",
+          "execution_state": "accepted",
+          "idempotent_replay": true
+        },
+        {
+          "at": "2026-11-22T13:46:41.125Z",
+          "op": "status",
+          "httpStatus": 200,
+          "job_id": "before.normal.job",
+          "state": "completed",
+          "attempt": 1,
+          "execution_state": "accepted"
+        },
+        {
+          "at": "2026-11-22T13:46:41.140Z",
+          "op": "result",
+          "httpStatus": 200,
+          "state": "completed",
+          "status": "committed"
+        },
+        {
+          "at": "2026-11-22T13:46:41.183Z",
+          "op": "submit",
+          "httpStatus": 200,
+          "job_id": "before.controls.queued.job",
+          "state": "queued",
+          "execution_state": "not_started",
+          "idempotent_replay": false
+        },
+        {
+          "at": "2026-11-22T13:46:41.238Z",
+          "op": "cancel",
+          "httpStatus": 200,
+          "job_id": "before.controls.queued.job",
+          "state": "cancelled"
+        },
+        {
+          "at": "2026-11-22T13:46:41.247Z",
+          "op": "cancel",
+          "httpStatus": 200,
+          "job_id": "before.controls.queued.job",
+          "state": "cancelled",
+          "already_cancelled": true
+        },
+        {
+          "at": "2026-11-22T13:46:41.264Z",
+          "op": "submit",
+          "httpStatus": 200,
+          "job_id": "before.controls.queued.job",
+          "state": "cancelled",
+          "execution_state": "not_started",
+          "idempotent_replay": true
+        },
+        {
+          "at": "2026-11-22T13:46:41.278Z",
+          "op": "status",
+          "httpStatus": 200,
+          "job_id": "before.controls.queued.job",
+          "state": "cancelled",
+          "attempt": 0,
+          "execution_state": "not_started"
+        }
+      ],
+      "completedResultMatchesOriginal": true
+    }
+  },
+  "after": {
+    "recordedAt": "2026-11-22T14:28:19.168Z",
+    "device": "Windows 10.0.26200, OpenAI.Codex 26.1117.4957.0",
+    "catalog": {
+      "active": [
+        50,
+        50,
+        10
+      ],
+      "archived": [
+        21
+      ],
+      "intersection": 0,
+      "complete": true
+    },
+    "limitations": [
+      "A null matchingMessages means the remote count is unverified. Accounts may contain additional unobserved threads.",
+      "A local hard exit is recorded separately from any remote turn still running at exit.",
+      "Sources are recorded at process startup. finalReadback uses the original job in a separate copy of the same database.",
+      "Cancellation intent is local. Unknown remote stop is retained even if the job later completes.",
+      "Earlier desktop observations used a discovered Codex session as caller. No experiment-owned native caller context was available for additional candidate reads. No new candidate rejection was observed; this coverage limit is separate from the beforestore observer timeout."
+    ],
+    "sourceSha256": {
+      "report": "c88208105afa0eaec092bc60789b97db6e3191968f2edcf798b2d9bdf8f5f2bb",
+      "localReopens": "5b9143765703c89f829e3cd10a7ee98c39b0501d246f8e2493c3183c0e730357",
+      "correctedLegacyReopen": "0986c938e7cd1271b375040e07b0626bec88753c951d94b390fd16f4e39210c2",
+      "archiveCounts": "044d0ad04d0e16d8540e6dd7d48547fc92101a690d4788e305f5d2c0420714f9"
+    },
+    "cases": [
+      {
+        "evidenceId": "after.normal",
+        "name": "normal",
+        "job": "after.normal.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 31700,
+            "sourceAt": "2026-11-22T13:54:24.768Z",
+            "startObservedAt": "2026-11-22T13:54:25.493Z",
+            "exitObservedAt": "2026-11-22T13:57:29.235Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "1004a2edf15cc57f8a442e2e5035baa18b2b59ea6ce1108ae761ea1ec7de4959",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "b32e078c85ec0734782aecb26f36fb06b222d06c2dc5726f6e98d768b7509e3a",
+          "wire.ndjson": "d77d7bde1c4ca2bb315a56272cc9bf8ea7e00eea1bb91bd70ad26492cc48d662",
+          "final.json": "664602309ac7692ddf566f3c952b3c2866e082b43f712b0f3e28addea31a8cac",
+          "observer.ndjson": "c70ee1dcd0b45d482b0cafef05a347c0b4e16493021e4a0bf2f1073fb8633403",
+          "witness.json": "8110e066597b19cc29656403669d3b2b2aade43f6f9a9f0e7a0df797ff6438fa"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T13:54:36.814Z",
+          "receiptAt": "2026-11-22T13:54:50.127Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "after.normal.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T13:54:50.258Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T13:54:25.515Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:54:50.264Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-serial-1",
+            "status": 200,
+            "state": "dispatching",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:54:50.267Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-serial-2",
+            "status": 200,
+            "state": "dispatching",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:54:50.273Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-parallel-1",
+            "status": 200,
+            "state": "dispatching",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:54:50.274Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-parallel-2",
+            "status": 200,
+            "state": "dispatching",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:54:50.288Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "pending-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T13:57:20.550Z",
+            "generation": 1,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:57:20.552Z",
+            "generation": 1,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain"
+          }
+        ],
+        "witness": {
+          "observedAt": "2026-11-22T14:01:45.762Z",
+          "activePages": [
+            50,
+            50,
+            10
+          ],
+          "archivedPages": [
+            21
+          ],
+          "candidates": 0,
+          "skippedUnproven": 24,
+          "observerError": null,
+          "attribution": "no attributable formal thread in earlier captures",
+          "coverageReason": "Two new catalog IDs in the adjacent snapshots; neither was attributed to this original job in the recorded readbacks.",
+          "catalogWindow": {
+            "from": "2026-11-22T13:54:24.088Z",
+            "to": "2026-11-22T13:58:00.267Z",
+            "startCount": 107,
+            "endCount": 109,
+            "newIds": 2
+          },
+          "matchingMessages": null,
+          "formalThreads": []
+        },
+        "window": {
+          "baselineAt": "2026-11-22T13:54:24.088Z",
+          "createAt": "2026-11-22T13:54:36.814Z",
+          "receiptAt": "2026-11-22T13:54:50.127Z"
+        },
+        "takeover": {
+          "pids": [
+            31700
+          ],
+          "exitAt": null,
+          "remoteActiveAtExit": null,
+          "fault": null
+        },
+        "initial": {
+          "state": "uncertain",
+          "execution": "unknown",
+          "binding": "creation_unknown",
+          "resource": "busy",
+          "cancel": null,
+          "remoteStopped": null,
+          "result": "none",
+          "formalId": null
+        },
+        "finalReadback": {
+          "name": "normal",
+          "job": "after.normal.job",
+          "beforeResult": "pending",
+          "at": "2026-11-22T14:28:18.188Z",
+          "hashes": {
+            "dots": "2cec582ee0e63f2712c3932e27561918f69c51fb7ac6a2628e1cecefabebd2f4",
+            "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+            "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa"
+          },
+          "source": "real SQLite ledger copy, final broker HTTP, remote transport disabled before binding resolution",
+          "firstStatus": {
+            "job_id": "after.normal.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "cancel_intent": null,
+            "remote_stopped": null,
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "reconcile the original task and binding in the Dot app before sending again",
+            "remoteId": null,
+            "binding": {
+              "state": "creation_unknown",
+              "resource": "busy"
+            }
+          },
+          "sameKeyReplay": {
+            "job_id": "after.normal.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true
+          },
+          "afterReplay": {
+            "job_id": "after.normal.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "cancel_intent": null,
+            "remote_stopped": null,
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "reconcile the original task and binding in the Dot app before sending again",
+            "remoteId": null,
+            "binding": {
+              "state": "creation_unknown",
+              "resource": "busy"
+            }
+          },
+          "resultStatus": "pending",
+          "resultFields": [
+            "status",
+            "state",
+            "next_action"
+          ],
+          "resultMatchesBefore": true,
+          "remoteCalls": 0
+        },
+        "nativeReadback": {
+          "state": "uncertain",
+          "execution": "unknown",
+          "binding": "creation_unknown",
+          "resource": "busy",
+          "cancel": "not_sampled",
+          "remoteStopped": null,
+          "result": "pending",
+          "formalId": null,
+          "creates": 0,
+          "sends": 0,
+          "hashes": {
+            "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+            "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa",
+            "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+          }
+        },
+        "unassistedNativeRecovery": "not established"
+      },
+      {
+        "evidenceId": "after.cancel",
+        "name": "cancel",
+        "job": "after.cancel.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 47532,
+            "sourceAt": "2026-11-22T13:58:00.881Z",
+            "startObservedAt": "2026-11-22T13:58:03.170Z",
+            "exitObservedAt": "2026-11-22T14:01:43.096Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "607aa0b23720969147cfc759b284d4f440fec63c54eb190096ea47121c116955",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "2eeb9db3c6e7bcf1b862527471d03445f6159a33d449dab9ac06d2c1e51319f5",
+          "wire.ndjson": "641bed9f9298926a0dbe5439987a4059937a4165cd1087a591e8ff128f7672b3",
+          "final.json": "9b1056f40c7922de944877c4cb6d1a99d7d837ba34c3732cca5225982374bd73",
+          "observer.ndjson": "45e70cb00d8c03946a0d98b1d8d726445d1e43a903eee1bce0cd0f9231f1c212",
+          "witness.json": "b6ebebb3de315b12c2f5c8a7fa233df62954609db65af73602ba875f56852777"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T13:58:17.477Z",
+          "receiptAt": "2026-11-22T13:58:37.438Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "after.cancel.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T13:58:37.699Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T13:58:03.184Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:58:37.723Z",
+            "generation": 1,
+            "op": "cancel",
+            "label": "pending",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:58:37.739Z",
+            "generation": 1,
+            "op": "cancel",
+            "label": "pending-repeat",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:58:37.754Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-serial-1",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:58:37.770Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-serial-2",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:58:37.785Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-parallel-1",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:58:37.787Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-parallel-2",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "not_started",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T13:58:37.812Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "after-cancel-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T14:00:58.243Z",
+            "generation": 1,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "cancel_requested",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:00:58.250Z",
+            "generation": 1,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "cancel_requested"
+          }
+        ],
+        "witness": {
+          "observedAt": "2026-11-22T14:02:03.750Z",
+          "activePages": [
+            50,
+            50,
+            10
+          ],
+          "archivedPages": [
+            21
+          ],
+          "candidates": 0,
+          "skippedUnproven": 22,
+          "observerError": null,
+          "attribution": "no attributable formal thread in earlier captures",
+          "coverageReason": "One new catalog ID in adjacent snapshots; no formal ID or matching message was established in the recorded readbacks.",
+          "catalogWindow": {
+            "from": "2026-11-22T13:58:00.267Z",
+            "to": "2026-11-22T14:02:19.134Z",
+            "startCount": 109,
+            "endCount": 110,
+            "newIds": 1
+          },
+          "matchingMessages": null,
+          "formalThreads": []
+        },
+        "window": {
+          "baselineAt": "2026-11-22T13:58:00.267Z",
+          "createAt": "2026-11-22T13:58:17.477Z",
+          "receiptAt": "2026-11-22T13:58:37.438Z"
+        },
+        "takeover": {
+          "pids": [
+            47532
+          ],
+          "exitAt": null,
+          "remoteActiveAtExit": null,
+          "fault": null
+        },
+        "initial": {
+          "state": "cancel_requested",
+          "execution": "not_started",
+          "binding": "creation_unknown",
+          "resource": "busy",
+          "cancel": "requested",
+          "remoteStopped": "unknown",
+          "result": "none",
+          "formalId": null
+        },
+        "finalReadback": {
+          "name": "cancel",
+          "job": "after.cancel.job",
+          "beforeResult": "pending",
+          "at": "2026-11-22T14:28:18.317Z",
+          "hashes": {
+            "dots": "2cec582ee0e63f2712c3932e27561918f69c51fb7ac6a2628e1cecefabebd2f4",
+            "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+            "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa"
+          },
+          "source": "real SQLite ledger copy, final broker HTTP, remote transport disabled before binding resolution",
+          "firstStatus": {
+            "job_id": "after.cancel.job",
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "cancel_intent": "requested",
+            "remote_stopped": "unknown",
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "check the original remote task for its final state",
+            "remoteId": null,
+            "binding": {
+              "state": "creation_unknown",
+              "resource": "busy"
+            }
+          },
+          "sameKeyReplay": {
+            "job_id": "after.cancel.job",
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true
+          },
+          "afterReplay": {
+            "job_id": "after.cancel.job",
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "cancel_intent": "requested",
+            "remote_stopped": "unknown",
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "check the original remote task for its final state",
+            "remoteId": null,
+            "binding": {
+              "state": "creation_unknown",
+              "resource": "busy"
+            }
+          },
+          "resultStatus": "pending",
+          "resultFields": [
+            "status",
+            "state",
+            "next_action"
+          ],
+          "resultMatchesBefore": true,
+          "remoteCalls": 0
+        },
+        "nativeReadback": {
+          "state": "cancel_requested",
+          "execution": "not_started",
+          "binding": "creation_unknown",
+          "resource": "busy",
+          "cancel": "not_sampled",
+          "remoteStopped": "unknown",
+          "result": "pending",
+          "formalId": null,
+          "creates": 0,
+          "sends": 0,
+          "hashes": {
+            "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+            "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa",
+            "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+          }
+        },
+        "unassistedNativeRecovery": "not established"
+      },
+      {
+        "evidenceId": "after.restart",
+        "name": "restart",
+        "job": "after.restart.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 41696,
+            "sourceAt": "2026-11-22T14:02:19.764Z",
+            "startObservedAt": "2026-11-22T14:02:20.122Z",
+            "exitObservedAt": "2026-11-22T14:02:51.494Z",
+            "hardExit": true,
+            "hashes": {
+              "dots-native": "607aa0b23720969147cfc759b284d4f440fec63c54eb190096ea47121c116955",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          },
+          {
+            "generation": "2",
+            "pid": 47284,
+            "sourceAt": "2026-11-22T14:02:52.586Z",
+            "startObservedAt": "2026-11-22T14:02:52.845Z",
+            "exitObservedAt": "2026-11-22T14:04:35.789Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "607aa0b23720969147cfc759b284d4f440fec63c54eb190096ea47121c116955",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 0,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "84d4d49bab51c306f85927647cbd122096d204d063e7fa2ba5a367642c7928cb",
+          "wire.ndjson": "000eb073fb3e4c46ee2b5da98c8406ba9b5b0dca64be6efd3b692ba5ffe23134",
+          "final.json": "becce06c8b4ab22ab572e97af5c043ad2f9e2b0f54154b75db92246613728b85",
+          "observer.ndjson": "66ccdd7f351afaa1f5fa4238ab05ce395676bdb240b98a916d22e008cad8bb09",
+          "witness.json": "a6599f8df3ec1c6e3a1e38c513d98c784826f10895d71136d80d4d74e6bf28c0"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T14:02:34.724Z",
+          "receiptAt": "2026-11-22T14:02:51.237Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "after.restart.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T14:02:51.460Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T14:02:20.131Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:02:52.853Z",
+            "generation": 2,
+            "op": "status",
+            "label": "after-restart",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:02:52.875Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:02:52.893Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:02:52.901Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:02:52.903Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:02:52.908Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T14:04:23.209Z",
+            "generation": 2,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:04:23.218Z",
+            "generation": 2,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain"
+          }
+        ],
+        "witness": {
+          "observedAt": "2026-11-22T14:04:52.572Z",
+          "activePages": [
+            50,
+            50,
+            11
+          ],
+          "archivedPages": null,
+          "candidates": 0,
+          "skippedUnproven": 1,
+          "observerError": null,
+          "attribution": "no attributable formal thread in earlier captures",
+          "coverageReason": "One new catalog ID in adjacent snapshots; the recorded readbacks did not establish a matching message.",
+          "catalogWindow": {
+            "from": "2026-11-22T14:02:19.134Z",
+            "to": "2026-11-22T14:05:08.395Z",
+            "startCount": 110,
+            "endCount": 111,
+            "newIds": 1
+          },
+          "matchingMessages": null,
+          "formalThreads": []
+        },
+        "window": {
+          "baselineAt": "2026-11-22T14:02:19.134Z",
+          "createAt": "2026-11-22T14:02:34.724Z",
+          "receiptAt": "2026-11-22T14:02:51.237Z"
+        },
+        "takeover": {
+          "pids": [
+            41696,
+            47284
+          ],
+          "exitAt": "2026-11-22T14:02:51.494Z",
+          "remoteActiveAtExit": null,
+          "fault": null
+        },
+        "initial": {
+          "state": "uncertain",
+          "execution": "unknown",
+          "binding": "candidate",
+          "resource": "busy",
+          "cancel": null,
+          "remoteStopped": null,
+          "result": "none",
+          "formalId": null
+        },
+        "finalReadback": {
+          "name": "restart",
+          "job": "after.restart.job",
+          "beforeResult": "pending",
+          "at": "2026-11-22T14:28:18.722Z",
+          "hashes": {
+            "dots": "2cec582ee0e63f2712c3932e27561918f69c51fb7ac6a2628e1cecefabebd2f4",
+            "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+            "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa"
+          },
+          "source": "real SQLite ledger copy, final broker HTTP, remote transport disabled before binding resolution",
+          "firstStatus": {
+            "job_id": "after.restart.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "cancel_intent": null,
+            "remote_stopped": null,
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "the previous broker owner is gone: reconcile with the remote, do not resend blindly",
+            "remoteId": null,
+            "binding": {
+              "state": "candidate",
+              "resource": "busy"
+            }
+          },
+          "sameKeyReplay": {
+            "job_id": "after.restart.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true
+          },
+          "afterReplay": {
+            "job_id": "after.restart.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "cancel_intent": null,
+            "remote_stopped": null,
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "the previous broker owner is gone: reconcile with the remote, do not resend blindly",
+            "remoteId": null,
+            "binding": {
+              "state": "candidate",
+              "resource": "busy"
+            }
+          },
+          "resultStatus": "pending",
+          "resultFields": [
+            "status",
+            "state",
+            "next_action"
+          ],
+          "resultMatchesBefore": true,
+          "remoteCalls": 0
+        },
+        "nativeReadback": null,
+        "unassistedNativeRecovery": "not established"
+      },
+      {
+        "evidenceId": "after.restartcancel",
+        "name": "restartcancel",
+        "job": "after.restartcancel.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 70812,
+            "sourceAt": "2026-11-22T14:05:08.973Z",
+            "startObservedAt": "2026-11-22T14:05:09.456Z",
+            "exitObservedAt": "2026-11-22T14:05:37.676Z",
+            "hardExit": true,
+            "hashes": {
+              "dots-native": "607aa0b23720969147cfc759b284d4f440fec63c54eb190096ea47121c116955",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          },
+          {
+            "generation": "2",
+            "pid": 42924,
+            "sourceAt": "2026-11-22T14:05:38.268Z",
+            "startObservedAt": "2026-11-22T14:05:38.513Z",
+            "exitObservedAt": "2026-11-22T14:06:48.400Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "607aa0b23720969147cfc759b284d4f440fec63c54eb190096ea47121c116955",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 0,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "62db1bc69fbf2d4a8eeb06d706eb9b5f7755a9c05d68eb2acf69e3abf48b4313",
+          "wire.ndjson": "b2e055ba5e6e51cc7a53ebda13fb2273e2eb4ae77f884d7263f0b7661364ca33",
+          "final.json": "c9305585163fe410f636d8509c9ca707ac264dd723be688fce272436ad7928a9",
+          "observer.ndjson": "df813a7e2b3a1103dbcfaea2ae7c77025866d2dcb1a2d14ef39b3adc5319283b",
+          "witness.json": "e8e3fdf1e4061799f96d471ae110f97faa0f2db008fcf592015f46a24f4f6b96"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T14:05:25.277Z",
+          "receiptAt": "2026-11-22T14:05:37.430Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "after.restartcancel.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T14:05:37.652Z",
+          "generation": 1,
+          "persistedClient": true,
+          "injected": false,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "candidate",
+          "resource": "busy",
+          "fault": null
+        },
+        "http": [
+          {
+            "at": "2026-11-22T14:05:09.465Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.521Z",
+            "generation": 2,
+            "op": "status",
+            "label": "after-restart",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.534Z",
+            "generation": 2,
+            "op": "cancel",
+            "label": "after-restart",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.547Z",
+            "generation": 2,
+            "op": "cancel",
+            "label": "after-restart-repeat",
+            "status": 200,
+            "state": "cancel_requested",
+            "remote_stopped": "unknown",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.562Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-1",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.577Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-2",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.581Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-1",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.582Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-2",
+            "status": 200,
+            "state": "cancel_requested",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:05:38.591Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T14:06:48.370Z",
+            "generation": 2,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "completed",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:06:48.371Z",
+            "generation": 2,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "completed"
+          }
+        ],
+        "witness": {
+          "observedAt": "2026-11-22T14:07:04.447Z",
+          "activePages": [
+            50,
+            50,
+            12
+          ],
+          "archivedPages": null,
+          "candidates": 1,
+          "skippedUnproven": 0,
+          "observerError": null,
+          "attribution": "unique synthetic title and complete marker in remote userMessage; scoped test harness governed candidate admission",
+          "coverageReason": "One new ID in adjacent catalogs; the guarded broker read and independent marker read both identify the formal thread.",
+          "catalogWindow": {
+            "from": "2026-11-22T14:05:08.395Z",
+            "to": "2026-11-22T14:07:19.854Z",
+            "startCount": 111,
+            "endCount": 112,
+            "newIds": 1
+          },
+          "matchingMessages": 1,
+          "formalThreads": [
+            {
+              "id": "after.restartcancel.thread1",
+              "turns": 1,
+              "pages": [
+                {
+                  "turns": 1,
+                  "next": false,
+                  "hasMore": false,
+                  "order": "newest_first"
+                }
+              ],
+              "matchingUserMessages": 1,
+              "hits": [
+                {
+                  "page": 1,
+                  "turnStatus": "completed",
+                  "threadStatus": "idle",
+                  "exactEcho": true
+                }
+              ]
+            }
+          ]
+        },
+        "window": {
+          "baselineAt": "2026-11-22T14:05:08.395Z",
+          "createAt": "2026-11-22T14:05:25.277Z",
+          "receiptAt": "2026-11-22T14:05:37.430Z"
+        },
+        "takeover": {
+          "pids": [
+            70812,
+            42924
+          ],
+          "exitAt": "2026-11-22T14:05:37.676Z",
+          "remoteActiveAtExit": null,
+          "fault": null
+        },
+        "initial": {
+          "state": "completed",
+          "execution": "accepted",
+          "binding": "verified",
+          "resource": "idle",
+          "cancel": "requested",
+          "remoteStopped": "unknown",
+          "result": "committed",
+          "formalId": "after.restartcancel.thread1"
+        },
+        "finalReadback": {
+          "name": "restartcancel",
+          "job": "after.restartcancel.job",
+          "beforeResult": "committed",
+          "at": "2026-11-22T14:28:18.846Z",
+          "hashes": {
+            "dots": "2cec582ee0e63f2712c3932e27561918f69c51fb7ac6a2628e1cecefabebd2f4",
+            "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+            "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa"
+          },
+          "source": "real SQLite ledger copy, final broker HTTP, remote transport disabled before binding resolution",
+          "firstStatus": {
+            "job_id": "after.restartcancel.job",
+            "state": "completed",
+            "execution_state": "accepted",
+            "cancel_intent": "requested",
+            "remote_stopped": "unknown",
+            "attempt": 1,
+            "result_state": "committed",
+            "next_action": null,
+            "remoteId": "after.restartcancel.thread1",
+            "binding": {
+              "state": "verified",
+              "resource": "idle"
+            }
+          },
+          "sameKeyReplay": {
+            "job_id": "after.restartcancel.job",
+            "state": "completed",
+            "execution_state": "accepted",
+            "idempotent_replay": true
+          },
+          "afterReplay": {
+            "job_id": "after.restartcancel.job",
+            "state": "completed",
+            "execution_state": "accepted",
+            "cancel_intent": "requested",
+            "remote_stopped": "unknown",
+            "attempt": 1,
+            "result_state": "committed",
+            "next_action": null,
+            "remoteId": "after.restartcancel.thread1",
+            "binding": {
+              "state": "verified",
+              "resource": "idle"
+            }
+          },
+          "resultStatus": "committed",
+          "resultFields": [
+            "status",
+            "state",
+            "result",
+            "summary",
+            "context_version",
+            "committed_at"
+          ],
+          "resultMatchesBefore": true,
+          "remoteCalls": 0
+        },
+        "nativeReadback": null,
+        "unassistedNativeRecovery": "not established"
+      },
+      {
+        "evidenceId": "after.beforestore",
+        "name": "beforestore",
+        "job": "after.beforestore.job",
+        "processes": [
+          {
+            "generation": "1",
+            "pid": 54572,
+            "sourceAt": "2026-11-22T14:07:20.680Z",
+            "startObservedAt": "2026-11-22T14:07:22.022Z",
+            "exitObservedAt": "2026-11-22T14:07:57.347Z",
+            "hardExit": true,
+            "hashes": {
+              "dots-native": "607aa0b23720969147cfc759b284d4f440fec63c54eb190096ea47121c116955",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 1,
+            "sendCalls": 0
+          },
+          {
+            "generation": "2",
+            "pid": 53184,
+            "sourceAt": "2026-11-22T14:07:58.696Z",
+            "startObservedAt": "2026-11-22T14:08:00.347Z",
+            "exitObservedAt": "2026-11-22T14:09:54.489Z",
+            "hardExit": false,
+            "hashes": {
+              "dots-native": "607aa0b23720969147cfc759b284d4f440fec63c54eb190096ea47121c116955",
+              "dots-broker": "6105d9b830c7f60a4b4504e81ca5ecb8b9cd2058d689982a2acf52d9d001aafa",
+              "dots": "262133a08d9b4d5cff95a86bccd8c18ed7e1aa5838718d49a85e17b8c903b068"
+            },
+            "createCalls": 0,
+            "sendCalls": 0
+          }
+        ],
+        "sourceSha256": {
+          "control.ndjson": "ab54dc177fe2cf0183936a3dc8bc05f80340ffe981b575e0376167ea04c3f408",
+          "wire.ndjson": "2670f34d98c6120459e4333fde02a0cea9d0c34b5aa4ba43f50cbfe6b3b16b8f",
+          "final.json": "7e80073c7486cbd0ed154b1d45adaa10c3188202324972b994edfc13b1aee59c",
+          "observer.ndjson": "907d6a700a57b798eab0b7542be1f51ec1cfe85becd072b96fb9bc84fae13852"
+        },
+        "wire": {
+          "creates": 1,
+          "sends": 0,
+          "createAt": "2026-11-22T14:07:38.849Z",
+          "receiptAt": "2026-11-22T14:07:57.135Z",
+          "receiptKeys": [
+            "kind",
+            "clientThreadId"
+          ],
+          "temporaryId": "after.beforestore.client"
+        },
+        "checkpoint": {
+          "at": "2026-11-22T14:07:57.315Z",
+          "generation": 1,
+          "persistedClient": false,
+          "injected": true,
+          "state": "dispatching",
+          "execution": "not_started",
+          "binding": "creation_dispatched",
+          "resource": "busy",
+          "fault": {
+            "at": "2026-11-22T14:07:57.136Z",
+            "generation": "1",
+            "point": "desktop returned, before adapter returns to service"
+          }
+        },
+        "http": [
+          {
+            "at": "2026-11-22T14:07:22.032Z",
+            "generation": 1,
+            "op": "submit",
+            "label": "first",
+            "status": 200,
+            "state": "queued",
+            "execution_state": "not_started",
+            "idempotent_replay": false,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:08:00.357Z",
+            "generation": 2,
+            "op": "status",
+            "label": "after-restart",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:08:00.370Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:08:00.374Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-serial-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:08:00.379Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-1",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:08:00.381Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-parallel-2",
+            "status": 200,
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true,
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:08:00.400Z",
+            "generation": 2,
+            "op": "submit",
+            "label": "after-restart-conflict",
+            "status": 409,
+            "error": "idempotency_conflict"
+          },
+          {
+            "at": "2026-11-22T14:09:30.578Z",
+            "generation": 2,
+            "op": "status",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain",
+            "sameJob": true
+          },
+          {
+            "at": "2026-11-22T14:09:30.589Z",
+            "generation": 2,
+            "op": "result",
+            "label": "final",
+            "status": 200,
+            "state": "uncertain"
+          }
+        ],
+        "witness": {
+          "observedAt": null,
+          "activePages": null,
+          "archivedPages": null,
+          "candidates": null,
+          "skippedUnproven": null,
+          "observerError": "observer_error",
+          "attribution": "no attributable formal thread in earlier captures",
+          "coverageReason": "Last case has no next pre-create snapshot. Independent observer recorded PIPE_TIMEOUT after 60000ms. Broker-retained client receipt and injection event are present.",
+          "catalogWindow": {
+            "from": "2026-11-22T14:07:19.854Z",
+            "to": null,
+            "startCount": 112,
+            "endCount": null,
+            "newIds": null
+          },
+          "matchingMessages": null,
+          "formalThreads": []
+        },
+        "window": {
+          "baselineAt": "2026-11-22T14:07:19.854Z",
+          "createAt": "2026-11-22T14:07:38.849Z",
+          "receiptAt": "2026-11-22T14:07:57.135Z"
+        },
+        "takeover": {
+          "pids": [
+            54572,
+            53184
+          ],
+          "exitAt": "2026-11-22T14:07:57.347Z",
+          "remoteActiveAtExit": null,
+          "fault": "desktop returned, before adapter returns to service"
+        },
+        "initial": {
+          "state": "uncertain",
+          "execution": "unknown",
+          "binding": "creation_dispatched",
+          "resource": "busy",
+          "cancel": null,
+          "remoteStopped": null,
+          "result": "none",
+          "formalId": null
+        },
+        "finalReadback": {
+          "name": "beforestore",
+          "job": "after.beforestore.job",
+          "beforeResult": "pending",
+          "at": "2026-11-22T14:28:18.938Z",
+          "hashes": {
+            "dots": "2cec582ee0e63f2712c3932e27561918f69c51fb7ac6a2628e1cecefabebd2f4",
+            "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+            "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa"
+          },
+          "source": "real SQLite ledger copy, final broker HTTP, remote transport disabled before binding resolution",
+          "firstStatus": {
+            "job_id": "after.beforestore.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "cancel_intent": null,
+            "remote_stopped": null,
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "the previous broker owner is gone: reconcile with the remote, do not resend blindly",
+            "remoteId": null,
+            "binding": {
+              "state": "creation_dispatched",
+              "resource": "busy"
+            }
+          },
+          "sameKeyReplay": {
+            "job_id": "after.beforestore.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "idempotent_replay": true
+          },
+          "afterReplay": {
+            "job_id": "after.beforestore.job",
+            "state": "uncertain",
+            "execution_state": "unknown",
+            "cancel_intent": null,
+            "remote_stopped": null,
+            "attempt": 1,
+            "result_state": "none",
+            "next_action": "the previous broker owner is gone: reconcile with the remote, do not resend blindly",
+            "remoteId": null,
+            "binding": {
+              "state": "creation_dispatched",
+              "resource": "busy"
+            }
+          },
+          "resultStatus": "pending",
+          "resultFields": [
+            "status",
+            "state",
+            "next_action"
+          ],
+          "resultMatchesBefore": true,
+          "remoteCalls": 0
+        },
+        "nativeReadback": null,
+        "unassistedNativeRecovery": "not established"
+      }
+    ]
+  },
+  "legacyCompletedCancel": {
+    "name": "baseline-completed-cancel",
+    "job": "before.cancel.job",
+    "beforeResult": "committed",
+    "at": "2026-11-22T14:28:19.046Z",
+    "hashes": {
+      "dots": "2cec582ee0e63f2712c3932e27561918f69c51fb7ac6a2628e1cecefabebd2f4",
+      "dots-native": "563ec8b4ebc3d7fadb5c2638b239d6113274a0499d3ae39948cee1ce8013ced2",
+      "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa"
+    },
+    "source": "real SQLite ledger copy, final broker HTTP, remote transport disabled before binding resolution",
+    "firstStatus": {
+      "job_id": "before.cancel.job",
+      "state": "completed",
+      "execution_state": "accepted",
+      "cancel_intent": "requested",
+      "remote_stopped": "unknown",
+      "attempt": 1,
+      "result_state": "committed",
+      "next_action": null,
+      "remoteId": "before.cancel.thread1",
+      "binding": {
+        "state": "verified",
+        "resource": "idle"
+      }
+    },
+    "sameKeyReplay": {
+      "job_id": "before.cancel.job",
+      "state": "completed",
+      "execution_state": "accepted",
+      "idempotent_replay": true
+    },
+    "afterReplay": {
+      "job_id": "before.cancel.job",
+      "state": "completed",
+      "execution_state": "accepted",
+      "cancel_intent": "requested",
+      "remote_stopped": "unknown",
+      "attempt": 1,
+      "result_state": "committed",
+      "next_action": null,
+      "remoteId": "before.cancel.thread1",
+      "binding": {
+        "state": "verified",
+        "resource": "idle"
+      }
+    },
+    "resultStatus": "committed",
+    "resultFields": [
+      "status",
+      "state",
+      "result",
+      "summary",
+      "context_version",
+      "committed_at"
+    ],
+    "resultMatchesBefore": true,
+    "remoteCalls": 0
+  },
+  "tests": {
+    "command": "npm --prefix tools-dot test",
+    "tests": 227,
+    "passed": 224,
+    "failed": 0,
+    "skipped": 3,
+    "durationMs": 45761.5682,
+    "exitCode": 0
+  },
+  "catalogTiming": {
+    "case": "after.normal",
+    "source": "wire.ndjson",
+    "pages": [
+      {
+        "startAt": "2026-11-22T13:54:50.132Z",
+        "endAt": "2026-11-22T13:55:01.707Z",
+        "rows": 50,
+        "hasMore": true
+      },
+      {
+        "startAt": "2026-11-22T13:55:01.707Z",
+        "endAt": "2026-11-22T13:55:13.493Z",
+        "rows": 50,
+        "hasMore": true
+      },
+      {
+        "startAt": "2026-11-22T13:55:13.494Z",
+        "endAt": "2026-11-22T13:55:29.352Z",
+        "rows": 9,
+        "hasMore": false
+      }
+    ],
+    "elapsedMs": 39220,
+    "benchmark": {
+      "sourceSha256": "77fe6bfde03d8a1511f2c0070fc1b9d9abb146ad67017c5bd334aeecb2eca097",
+      "discoveryAndEnvelopeMs": 11057,
+      "historyPagesMs": [
+        834,
+        1084,
+        813
+      ]
+    }
+  },
+  "independentObserverError": {
+    "case": "after.beforestore",
+    "source": "control.ndjson",
+    "at": "2026-11-22T14:11:50.253Z",
+    "event": "observer_error",
+    "message": "PIPE_TIMEOUT after 60000ms"
+  },
+  "candidateOfflineReopens": {
+    "commit": "5abe98d6e20815059d935e47413ca6b8ed98e259",
+    "scope": "Read-only backups of six historical SQLite ledgers, reopened by the candidate via local broker HTTP. The adapter had no remote transport.",
+    "hashes": {
+      "dots": "2cec582ee0e63f2712c3932e27561918f69c51fb7ac6a2628e1cecefabebd2f4",
+      "dots-native": "e5deb25c242f05c469b9b3be3bc21e4c48fbfe4606e65f8a1b12eec0dec20eef",
+      "dots-broker": "72bcca58b0213048d6d53732bb6eb61ee2360a944b493f47402573dd8a0a59aa"
+    },
+    "results": [
+      {
+        "case": "normal",
+        "state": "uncertain",
+        "execution": "unknown",
+        "result": "pending",
+        "sameJob": true,
+        "resultUnchanged": true,
+        "nativeCreateOrSendAttempts": 0
+      },
+      {
+        "case": "cancel",
+        "state": "cancel_requested",
+        "execution": "unknown",
+        "result": "pending",
+        "sameJob": true,
+        "resultUnchanged": true,
+        "nativeCreateOrSendAttempts": 0
+      },
+      {
+        "case": "restart",
+        "state": "uncertain",
+        "execution": "unknown",
+        "result": "pending",
+        "sameJob": true,
+        "resultUnchanged": true,
+        "nativeCreateOrSendAttempts": 0
+      },
+      {
+        "case": "restartcancel",
+        "state": "completed",
+        "execution": "accepted",
+        "result": "committed",
+        "sameJob": true,
+        "resultUnchanged": true,
+        "nativeCreateOrSendAttempts": 0
+      },
+      {
+        "case": "beforestore",
+        "state": "uncertain",
+        "execution": "unknown",
+        "result": "pending",
+        "sameJob": true,
+        "resultUnchanged": true,
+        "nativeCreateOrSendAttempts": 0
+      },
+      {
+        "case": "baseline-completed-cancel",
+        "state": "completed",
+        "execution": "accepted",
+        "result": "committed",
+        "sameJob": true,
+        "resultUnchanged": true,
+        "nativeCreateOrSendAttempts": 0
+      }
+    ]
+  },
+  "candidateTests": {
+    "commit": "5abe98d6e20815059d935e47413ca6b8ed98e259",
+    "command": "MAGPIE_DOT_NATIVE_TEST=0 npm --prefix tools-dot test",
+    "tests": 228,
+    "passed": 226,
+    "failed": 0,
+    "skipped": 2,
+    "durationMs": 36984.9283,
+    "exitCode": 0
+  },
+  "candidateDesktop": {
+    "commit": "5abe98d6e20815059d935e47413ca6b8ed98e259",
+    "recordedAt": "2026-11-22T18:46:35.353Z",
+    "host": {
+      "server": "codex_app",
+      "runtimeStatus": "disabled",
+      "nativeTools": 0
+    },
+    "writes": {
+      "nativeWriteTestsStarted": 0,
+      "createCalls": 0,
+      "followupSends": 0,
+      "createdWorkChats": 0
+    },
+    "localSearchScope": "Official active and archived local history; search completed for each full job marker.",
+    "historical": [
+      {
+        "case": "normal",
+        "localSearch": {
+          "activeRows": 0,
+          "archivedRows": 0,
+          "hasNextPage": false
+        },
+        "cloudUserMessages": null
+      },
+      {
+        "case": "cancel",
+        "localSearch": {
+          "activeRows": 0,
+          "archivedRows": 0,
+          "hasNextPage": false
+        },
+        "cloudUserMessages": null
+      },
+      {
+        "case": "restart",
+        "localSearch": {
+          "activeRows": 0,
+          "archivedRows": 0,
+          "hasNextPage": false
+        },
+        "cloudUserMessages": null
+      },
+      {
+        "case": "beforestore",
+        "localSearch": {
+          "activeRows": 0,
+          "archivedRows": 0,
+          "hasNextPage": false
+        },
+        "cloudUserMessages": null
+      }
+    ],
+    "positiveControl": {
+      "case": "restartcancel",
+      "localSearch": {
+        "activeRows": 0,
+        "archivedRows": 0,
+        "hasNextPage": false
+      },
+      "knownCloudMessages": 1
+    },
+    "releaseStatus": "Evidence only. Candidate desktop code remains local pending host-enforced caller authorization and live acceptance."
+  }
+}
