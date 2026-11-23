@@ -2763,5 +2763,39 @@
       "knownCloudMessages": 1
     },
     "releaseStatus": "Evidence only. Candidate desktop code remains local pending host-enforced caller authorization and live acceptance."
+  },
+  "candidateDesktopGui": {
+    "recordedAt": "2026-11-23T13:26:17.518Z",
+    "method": "Real signed-in official desktop app, operated through its own interface. No private IPC, no synthesized caller identity, no borrowed Codex thread.",
+    "surface": "Official ChatGPT app, Work mode, two new chats plus one follow-up in the first chat.",
+    "chats": [
+      {
+        "id": "A",
+        "title": "桌面验收 ACK-A-7429",
+        "prompt": "桌面验收 A，代号青松 7429。请只回复 ACK-A-7429。",
+        "reply": "ACK-A-7429",
+        "followUpPrompt": "回看本对话第一条用户消息。只输出当时的两个汉字代号和四位数字，中间一个空格。",
+        "followUpReply": "青松 7429",
+        "userMessages": 2,
+        "assistantMessages": 2
+      },
+      {
+        "id": "B",
+        "title": "桌面验收 ACK-B-6813",
+        "prompt": "桌面验收 B，代号海盐 6813。请只回复 ACK-B-6813。",
+        "reply": "ACK-B-6813",
+        "userMessages": 1,
+        "assistantMessages": 1
+      }
+    ],
+    "isolation": "A shows no ACK-B-6813 and B shows no ACK-A-7429. The follow-up in A recovered its own first-message code although the question did not repeat it.",
+    "writes": {
+      "chatsCreated": 2,
+      "promptsSent": 2,
+      "followUpsSent": 1
+    },
+    "retained": "Both clearly titled test chats remain visible in the account. Nothing was deleted.",
+    "scopeLimit": "Interface-level acceptance only. It does not exercise the plugin transport, so the two native write tests remain unrun.",
+    "driver": "Temporary desktop driver session, stopped and collected after the tests."
   }
 }
