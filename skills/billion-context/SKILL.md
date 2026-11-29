@@ -36,11 +36,14 @@ bili, two compressors fight over one history: double compression, lost turns,
 or "Prompt is too long" with nothing sent.
 
 **Layer 2 — magpie's control plane.** The Library's billion-context tab
-(`GET`/`POST /api/library/bili`). Switching an agent on runs
-`bili plugin install <agent>` for it; switching it off runs
-`bili plugin remove <agent>`. magpie keeps a resident `bili` proxy
-(`bili start`, port 8787) that answers the `/bili/` prefix for the agents
-whose traffic is routed that way.
+(`GET`/`POST /api/library/bili`). What the switch does depends on the lane.
+For a plugin-lane agent (Pi, omp, OpenCode, Claude Code) switching it on runs
+`bili plugin install <agent>` and switching it off runs
+`bili plugin remove <agent>`. For a URL-lane agent (Zed, Hermes, dsh) no
+plugin is installed: switching it on points the agent's magpie provider at
+the `/bili/` prefix and keeps a resident `bili` proxy (`bili start`, port
+8787) answering there, and switching it off points the provider back at the
+gateway and ends that proxy when no URL-lane agent is left on.
 
 The two switches are independent. The magpie switch decides whether bili is
 installed for an agent and how its traffic reaches bili; the host switch
