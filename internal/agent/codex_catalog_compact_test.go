@@ -84,3 +84,58 @@ func TestCodexCatalogCompactAtReachesDisk(t *testing.T) {
 		t.Fatalf("with no threshold set: context_window = %d, auto_compact_token_limit = %d; want the window and no threshold", window, at)
 	}
 }
+
+// A routing group's own compaction threshold reaches Codex's catalog before
+// the thresholds of its members (#9258).
+func TestCodexCatalogGroupCompactAtReachesDisk(t *testing.T) {
+	home := syncHome(t)
+	catalog.Changed = SyncCatalog
+	t.Cleanup(func() { catalog.Changed = nil })
+	if err := provider.Save(provider.Provider{ID: "relay", Name: "Relay", Key: "k", Chat: "http://127.0.0.1:1/v1", Models: []string{"glm-4.6", "other"}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := provider.SetModelCompacts("relay", map[string]int{"glm-4.6": 150000, "other": 180000}); err != nil {
+		t.Fatal(err)
+	}
+	if err := provider.SetAutoGroups(false); err != nil {
+		t.Fatal(err)
+	}
+	if err := provider.SaveGroup(provider.Group{ID: "mix", Name: "mix", Members: []string{"relay/glm-4.6", "relay/other"}, Compact: 120000}); err != nil {
+		t.Fatal(err)
+	}
+	cx := codex(home)
+	if err := cx.Field("model").Set("group/mix"); err != nil {
+		t.Fatal(err)
+	}
+
+	compactOf := func() int {
+		t.Helper()
+		var got struct {
+			Models []struct {
+				Slug    string `json:"slug"`
+				Compact int    `json:"auto_compact_token_limit"`
+			} `json:"models"`
+		}
+		raw := readFile(filepath.Join(home, ".codex", "magpie-models.json"))
+		if err := json.Unmarshal([]byte(raw), &got); err != nil {
+			t.Fatalf("%v: %s", err, raw)
+		}
+		for _, m := range got.Models {
+			if m.Slug == "group/mix" {
+				return m.Compact
+			}
+		}
+		t.Fatalf("group/mix is not in the on-disk catalog")
+		return 0
+	}
+	if got := compactOf(); got != 120000 {
+		t.Fatalf("with group's Compact at 120000: auto_compact_token_limit = %d; want 120000", got)
+	}
+
+	if err := provider.SaveGroup(provider.Group{ID: "mix", Name: "mix", Members: []string{"relay/glm-4.6", "relay/other"}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := compactOf(); got != 150000 {
+		t.Fatalf("without group's Compact: auto_compact_token_limit = %d; want smallest member threshold 150000", got)
+	}
+}
