@@ -34,6 +34,9 @@ function serve(lang, posts, web = true) {
     account: { agent, agentName: name, user, plan, logins: [{ user, plan, active: true, on: true }] },
   });
   const providers = [prov("codex", "Codex", "codex", "PLUS"), prov("zcode", "GLM Team", "zcode", "TEAM")];
+  const mm = prov("minimax-code", "MiniMax Code", "minimax-code", "M Plan");
+  mm.account.logins.push({ user: "second@example.com", plan: "M Plan", active: false, on: false });
+  providers.push(mm);
   return async (route) => {
     const req = route.request(), url = new URL(req.url());
     const json = (data) => route.fulfill({ json: data });
@@ -42,12 +45,22 @@ function serve(lang, posts, web = true) {
     if (url.pathname === "/api/state") return json({ agents: [], profiles: [], settings: { lang, theme: "light", quotaLeft: true, codexAutoReset: [user], codexAutoResetOnly: {} } });
     // husky_bobo's: both times on for the account
     if (url.pathname === "/api/settings") return json({ lang, theme: "light", quotaLeft: true, version: "0.1.2597", dir: "~/.config/magpie", gateway: "http://127.0.0.1:3425", fx: { rate: 7.2, at: new Date().toISOString(), stale: false }, codexUsers: [user], codexAutoReset: [user], codexAutoResetOnly: {}, codexResetLead: 30 });
-    if (url.pathname === "/api/providers") return json({ providers, presets: [], excluded: [], gateway: { running: true, window: true } });
+    if (url.pathname === "/api/providers") return json({ providers, plugins: [{ id: mm.id, pid: mm.id, name: mm.name, methods: [] }], presets: [], excluded: [], gateway: { running: true, window: true } });
     if (url.pathname === "/api/login/usage") {
       const agent = url.searchParams.get("agent");
+      if (agent === "minimax-code") return json({
+        [user]: { windows: windows(), resets: { count: 1 }, actions: [{ id: "reset", label: "Reset" }] },
+        "second@example.com": { windows: windows(), resets: { count: spent ? 0 : 1, until: later },
+          actions: [{ id: "reset", label: "用一张重置卡", confirm: "使用最早到期的一张重置卡？使用后无法撤销。" }] },
+      });
       if (agent === "codex") return json({ [user]: { provider: "codex", windows: windows(), resets: { count: spent ? 1 : 2, until: later } } });
       if (agent === "zcode") return json({ [user]: { provider: "zcode", windows: windows(), resets: { byWindow: true, count: 2, fiveHour: 1, weekly: 1, team: true } } });
       return json({});
+    }
+    if (url.pathname === "/api/usage/plugin-action") {
+      posts.push(req.postDataJSON());
+      spent = true;
+      return json({ message: "Done" });
     }
     if (url.pathname === "/api/usage/codex-reset") {
       posts.push(req.postDataJSON());
@@ -64,6 +77,36 @@ function serve(lang, posts, web = true) {
 }
 
 for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"])) {
+  test(engine + " MiniMax reset asks for the clicked account and refreshes its row", async (t) => {
+    const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: "reduce" });
+    page.setDefaultTimeout(6000);
+    const posts = [];
+    await page.route("**/*", serve("zh", posts, false));
+    await page.goto("http://magpie.test/?view=providers");
+    await page.locator(".row.provider", { hasText: "MiniMax Code" }).first().click();
+    const row = page.locator('.editor .acc[data-account-id="second@example.com"]');
+    const chip = row.locator(".aq-resets");
+    await chip.waitFor();
+    assert.equal(await page.locator('.acc[data-account-id="me@example.com"] .aq-resets').getAttribute("role"), null);
+    assert.equal(await chip.getAttribute("aria-haspopup"), "dialog");
+    assert.equal(await row.evaluate(e => e.classList.contains("in-use")), false);
+    await chip.click();
+    const ask = page.locator(".card-act-ask");
+    assert.match(await ask.innerText(), /second@example.com/);
+    assert.match(await ask.innerText(), /无法撤销/);
+    await ask.locator("button:not(.primary)").click();
+    await chip.waitFor();
+    assert.deepEqual(posts, []);
+    await chip.press("Enter");
+    await ask.locator("button.primary").click();
+    await row.locator(".aq-w:not(.aq-resets)").first().waitFor();
+    assert.equal(await chip.count(), 0);
+    assert.equal(await row.evaluate(e => e.classList.contains("in-use")), false);
+    assert.deepEqual(posts, [{ provider: "minimax-code", user: "second@example.com", id: "reset" }]);
+  });
+
   for (const lang of ["en", "zh", "zh-TW", "ja", "de"]) {
     for (const width of [420, 1000]) {
       test(`${engine} ${lang} ${width}px: a Codex account's resets on its Providers row use one`, async (t) => {

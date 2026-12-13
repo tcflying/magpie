@@ -19,7 +19,7 @@ window.cardActsFill = function (row, q) {
 };
 
 // cardActAsk asks the plugin's question before its action runs
-function cardActAsk(q, a) {
+export function cardActAsk(q, a) {
   const ed = el("div", "editor card-act-ask");
   const head = el("div", "ehead");
   head.append(icon(q.icon || q.provider), el("b", "", inLang(a.labels, a.label)));
@@ -36,6 +36,7 @@ function cardActAsk(q, a) {
   cancel.onclick = cancelAsk;
   bar.append(el("span", "grow"), cancel, go);
   ed.append(bar);
+  if (editing && view === "providers") ed.back = renderProviders;
   confirmAsk = ed;
   openModal(ed);
   $("#modal").classList.add("lib");
@@ -51,6 +52,7 @@ async function cardActRun(q, a, b, asked) {
   const who = quotaShown(q).text + " · " + inLang(a.labels, a.label);
   try {
     const out = await api("usage/plugin-action", { provider: q.provider, user: q.user || "", id: a.id });
+    delete loginUsage[q.provider];
     if (asked) closeConfirmAsk();
     status(who + ": " + (inLang(out.messages, out.message) || t("Done")), "ok");
     if (out.url) api("open", { url: out.url }).catch(() => {});

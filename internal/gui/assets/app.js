@@ -14348,14 +14348,22 @@ function accountQuota(data, user, capFor = () => 0, settable = null, prov) {
   if (q?.resets?.count && !q.error && resetsShown()) {
     // Codex's are used from here too, as on Usage (roamlog on X), and from
     // a ChatGPT API row read through its Codex twin: the same plan's
-    // (samePlan, tmr11235 on X), spent with that Codex account
-    const twin = q.samePlan, words = resetsWords(q.resets), use = (prov == "codex" || twin) && !q.resets.byWindow;
+    // (samePlan, tmr11235 on X), spent with that Codex account. A plugin's
+    // own reset is used as its card's button uses it, when it asks first,
+    // so a vendor's card needs no branch of its own here
+    const twin = q.samePlan, words = resetsWords(q.resets);
+    const action = user && q.actions?.find((a) => a.id === "reset" && a.confirm);
+    const use = (prov == "codex" || twin || action) && !q.resets.byWindow;
     const resets = el("span", "aq-w aq-resets" + (use ? " aq-set" : ""));
     resets.title = tipLines(words.textContent, words.title, use && "\n" + resetUseTitle(q));
     resets.append(words.querySelector(".resets-n"));
     if (use) {
       spanBtn(resets).setAttribute("aria-haspopup", "dialog");
-      resets.onclick = (e) => { e.stopPropagation(); askReset({ ...q, provider: "codex", user: twin || user, alias: undefined }); };
+      resets.onclick = (e) => {
+        e.stopPropagation();
+        if (action) import("./cardactions.js").then(m => m.cardActAsk({ ...q, provider: prov, user }, action), statusErr);
+        else askReset({ ...q, provider: "codex", user: twin || user, alias: undefined });
+      };
     }
     line.append(resets);
   }
