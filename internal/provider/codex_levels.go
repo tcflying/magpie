@@ -20,7 +20,12 @@ import (
 // has the levels an API takes. magpie's own list (no agent) keeps them:
 // another magpie that has this one as its provider reads them for its own
 // Codex (CatalogWithCodexLevels).
-var codexOnlyLevels = []string{"ultra", PersistentEffort}
+//
+// Local change (2026-12-25): Persistent is back in every agent's list, as
+// it was before v0.1.7000 hid it, at the owner's request: his agents showed
+// it and he wants it offered again. What another agent gets for it is what
+// the gateway sent then (persistentFor, unchanged). Ultra stays Codex's.
+var codexOnlyLevels = []string{"ultra"}
 
 // CodexLevelsFor reports whether agent's lists offer Codex's own levels
 // (codexOnlyLevels): Codex's (a WSL twin's lists are its, ListsFor), and
