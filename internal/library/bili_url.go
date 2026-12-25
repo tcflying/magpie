@@ -108,6 +108,13 @@ var biliURLLanes = map[string]biliURLLane{
 		on:  func(a *agent.Agent) bool { return strings.HasPrefix(agent.GrokURL(a), biliPrefix) },
 		set: agent.GrokThrough,
 	},
+	// MiniMax Code lists magpie's provider (custom_provider.magpie) beside
+	// the user's own; its options.baseURL is editable, so it goes through
+	// the prefix as Hermes does, kept by Sync and model picks.
+	"minimax-code": {
+		on:  agent.MiniMaxBiliOn,
+		set: agent.MiniMaxThrough,
+	},
 	// Alma has no plugin of bili's; the baseURL of magpie's provider in it
 	// is one its Providers page edits, and its API, which magpie writes it
 	// through, applies at once (JohnWangggg on Discord).

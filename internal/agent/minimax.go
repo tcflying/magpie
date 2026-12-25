@@ -23,12 +23,16 @@ package agent
 // one of its models, stays.
 
 import (
+	"fmt"
+	"net/url"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/yetone/magpie/internal/appdir"
 	"github.com/yetone/magpie/internal/edit"
+	"github.com/yetone/magpie/internal/gateway"
 	"github.com/yetone/magpie/internal/provider"
 	"gopkg.in/yaml.v3"
 )
@@ -133,7 +137,7 @@ func miniMaxAt(at place, dir string) *Agent {
 	joined := func() bool {
 		return edit.HasYAML(path, mcodeEntry) && get(mcodeEntry+".enabled") != "false"
 	}
-	return atomic(&Agent{
+	a := atomic(&Agent{
 		ID: "minimax-code", Name: "MiniMax Code", Icon: "minimax-color", Aliases: []string{"mcode"}, Spelled: prefixed,
 		UA:  []string{mcodeUA, "minimaxcode"},
 		Bin: "mcode", Dir: dir, Path: path,
@@ -246,6 +250,133 @@ func miniMaxAt(at place, dir string) *Agent {
 			},
 		}},
 	}, path)
+	a.through = func(prefix string) error { return miniMaxThrough(at, path, prefix) }
+	return a
+}
+
+// MiniMaxThrough points magpie's provider in MiniMax Code's config (a,
+// MiniMax Code) at the gateway through prefix, an address a local proxy
+// takes the gateway's after (billion-context's http://127.0.0.1:8787/bili/),
+// "" for the gateway itself. MiniMax Code must be on magpie already. Only
+// custom_provider.magpie's baseURL changes; no other provider's address is
+// touched, and an address on another machine is never wrapped.
+func MiniMaxThrough(a *Agent, prefix string) error {
+	if a == nil || a.ID != "minimax-code" || a.through == nil {
+		return fmt.Errorf("not MiniMax Code")
+	}
+	return a.through(prefix)
+}
+
+// miniMaxBiliPrefix is billion-context's lane that bili start answers at
+// (library.biliPrefix), the one bili's switch puts in front of magpie's
+// gateway for MiniMax Code.
+const miniMaxBiliPrefix = "http://127.0.0.1:8787/bili/"
+
+// MiniMaxURL is the baseURL of magpie's provider in MiniMax Code's config
+// (a, MiniMax Code), "" without one.
+func MiniMaxURL(a *Agent) string {
+	if a == nil {
+		return ""
+	}
+	u, _ := edit.GetYAML(a.Path, mcodeEntry+".options.baseURL")
+	return u
+}
+
+// MiniMaxBiliOn reports whether magpie's provider in MiniMax Code's config
+// (a, MiniMax Code) goes through bili's prefix in front of the gateway, as
+// MiniMaxThrough puts it: the same rule a sync and a model pick keep.
+func MiniMaxBiliOn(a *Agent) bool {
+	if a == nil {
+		return false
+	}
+	u, _ := edit.GetYAML(a.Path, mcodeEntry+".options.baseURL")
+	lane, _, ours := miniMaxLane(u, gateway.URL())
+	return ours && lane != ""
+}
+
+// miniMaxLane splits v, a baseURL in MiniMax Code's config, into bili's
+// finished lane in front of it, the address after the lane, and whether
+// that address is exactly magpie's gateway at gw. Repeated lanes, left by
+// an older enable, all come off; one layer is kept by a write. A prefix on
+// another port, another path or in front of another address is not ours.
+func miniMaxLane(v, gw string) (lane, base string, ours bool) {
+	rest := strings.TrimSuffix(strings.TrimSpace(v), "/")
+	gw = strings.TrimSuffix(strings.TrimSpace(gw), "/")
+	if rest == "" || rest == gw {
+		return "", rest, true
+	}
+	for strings.HasPrefix(rest, miniMaxBiliPrefix) {
+		lane = miniMaxBiliPrefix
+		rest = strings.TrimSuffix(strings.TrimPrefix(rest, miniMaxBiliPrefix), "/")
+	}
+	return lane, rest, rest == gw
+}
+
+// miniMaxLaneAt is the lane a sync or reconnect keeps in front of gw for a
+// baseURL v: one layer of miniMaxBiliPrefix when v is the gateway at gw, or
+// this machine's gateway at an older port (Rewire) behind that exact prefix.
+// An older port counts only as the same gateway's previous address: gw's own
+// scheme and host, a port of its own, and no path, query, fragment or
+// userinfo. Another proxy port, another path or a remote address is not kept
+// and is written as gw alone; the old port is only migration input, never a
+// destination.
+func miniMaxLaneAt(v, gw string) string {
+	lane, base, ours := miniMaxLane(v, gw)
+	if ours {
+		return lane
+	}
+	if lane != miniMaxBiliPrefix || base == "" {
+		return ""
+	}
+	w, err := url.Parse(strings.TrimSuffix(strings.TrimSpace(gw), "/"))
+	if err != nil || (w.Scheme != "http" && w.Scheme != "https") || w.Hostname() == "" || w.Port() == "" {
+		return ""
+	}
+	up, err := url.Parse(base)
+	if err != nil || up.User != nil || up.Scheme != w.Scheme || onAnotherMachine(base) ||
+		!strings.EqualFold(up.Hostname(), w.Hostname()) || up.Path != "" || up.RawPath != "" ||
+		up.RawQuery != "" || up.ForceQuery || up.Fragment != "" || up.RawFragment != "" {
+		return ""
+	}
+	port, err := strconv.ParseUint(up.Port(), 10, 16)
+	if err != nil || port == 0 || up.Port() == w.Port() {
+		return ""
+	}
+	if base != up.Scheme+"://"+up.Host {
+		return ""
+	}
+	return lane
+}
+
+// miniMaxThrough is MiniMaxThrough for MiniMax Code at a place, connected
+// in the config at path.
+func miniMaxThrough(at place, path, prefix string) error {
+	if edit.GetYAMLMap(path, mcodeEntry) == nil {
+		if prefix == "" {
+			return nil
+		}
+		return fmt.Errorf("connect MiniMax Code to magpie first: pick one of magpie's models for it on the Agents page")
+	}
+	gw := at.gw()
+	slot := mcodeEntry + ".options.baseURL"
+	cur, _ := edit.GetYAML(path, slot)
+	lane, _, ours := miniMaxLane(cur, gw)
+	var want string
+	if prefix != "" {
+		if !ours {
+			return fmt.Errorf("MiniMax Code's magpie provider does not point at magpie's gateway: reconnect it on the Agents page first")
+		}
+		want = prefix + gw
+	} else {
+		if !ours || lane == "" {
+			return nil // at the gateway, unset, or another address: leave it
+		}
+		want = gw
+	}
+	if strings.TrimSpace(cur) == want {
+		return nil
+	}
+	return edit.SetYAML(path, edit.KV{Path: slot, Value: want})
 }
 
 // writeMiniMaxEntryAt puts magpie's entry in MiniMax Code's config.yaml,
@@ -276,8 +407,17 @@ func writeMiniMaxEntryAt(path, gw string) error {
 		yamlSet(entry, "api", "anthropic-messages")
 	}
 	opts := yamlMap(entry, "options")
+	// a local proxy lane in front of the gateway (MiniMaxThrough) stays:
+	// a sync and a model pick keep it, repeated lanes come down to one, and
+	// a lane naming the gateway's previous port follows the gateway (miniMaxLaneAt)
+	base := gw
+	if n := yamlGet(opts, "baseURL"); n != nil && n.Kind == yaml.ScalarNode {
+		if lane := miniMaxLaneAt(n.Value, gw); lane != "" {
+			base = lane + gw
+		}
+	}
 	yamlSet(opts, "apiKey", keyAt(gw))
-	yamlSet(opts, "baseURL", gw)
+	yamlSet(opts, "baseURL", base)
 	yamlSet(opts, "authMode", "api-key")
 	yamlSet(yamlMap(opts, "headers"), "User-Agent", mcodeUA)
 
